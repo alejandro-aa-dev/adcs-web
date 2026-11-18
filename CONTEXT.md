@@ -97,12 +97,12 @@ El nav y el footer están duplicados en cada HTML: al cambiarlos hay que cambiar
 - **Caja:** Caja Rural
 - **IBAN:** ES09 3187 0101 0851 5831 1919
 - **BIC:** BCOEESMM187
-- **Concepto:** `CUOTA ADCS 2026-27 — tu DNI`
+- **Concepto:** `CUOTA ADCS 2026-27 — Primer apellido, segundo apellido, nombre`
 
 ## Cuotas 2026/27
 
 - 20€ individual
-- 30€ dos hermanos/as
+- 30€ dos personas (familiares de primer grado), 40€ tres personas
 - Vigencia: 11 sept 2026 → 10 sept 2027
 
 ## Formulario de inscripción (Google Forms)

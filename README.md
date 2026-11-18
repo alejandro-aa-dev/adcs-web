@@ -110,7 +110,7 @@ ADCS Web/
 
 ### 3. `hazte-socio.html` — Hazte socio/a
 - **Estado:** ✅ Completa (con placeholder)
-- **Contenido:** Información de cuota (20€ individual, 30€ hermanos), pasos de inscripción, datos IBAN, formulario Google Forms
+- **Contenido:** Información de cuota (20€ individual, 30€ dos personas, 40€ tres personas), pasos de inscripción, datos IBAN, formulario Google Forms
 - **Placeholders:** 1 imagen (banner)
   - Ubicación: Línea 118 (`div.img-placeholder.banner-photo`)
   - Qué va: Foto de actividad o grupo

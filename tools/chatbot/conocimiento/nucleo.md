@@ -24,11 +24,13 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - Los socios y socias reciben la información por correo antes que nadie; después se publica en la web y en redes.
 
 ## Hazte socio/a (curso 2026/27) — https://adcsevilla.es/hazte-socio.html
-- Cuota anual: 20 € (socio/a individual) · 30 € (dos hermanos/as). Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027.
-- Cómo: 1) rellenar el formulario de inscripción (solo la primera vez); 2) ingreso o transferencia; 3) recibir el email de bienvenida con el número de socio/a.
+- Cuota anual: 20 € (socio/a individual) · 30 € (dos personas) · 40 € (tres personas). La oferta familiar es para familiares de primer grado de consanguinidad. Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027.
+- Cómo: 1) rellenar el formulario de inscripción (solo la primera vez; pide el número de DNI, no copia del DNI; acepta el tratamiento de datos y, si quieres, la autorización de imagen); 2) ingreso o transferencia; 3) recibir el email de bienvenida con el número de socio/a.
+- Concepto de la transferencia: «Primer apellido, segundo apellido, nombre» (ya no el DNI). En la oferta familiar, se escribe ese formato para cada persona, poniendo primero a las mayores de edad.
+- El justificante de pago no es obligatorio en el formulario; si se envía, va por correo (ver renovación).
 - Renovación (fue socio/a en 2025/26): no hace falta formulario; basta pagar 20 € y enviar el justificante a oboeyfagotsevilla@gmail.com.
 - Si no recuerda si fue socio/a: escribir a oboeyfagotsevilla@gmail.com o repetir el formulario.
-- Datos de pago (públicos en la web): titular Asociación de Doble Caña de Sevilla; Caja Rural; IBAN ES09 3187 0101 0851 5831 1919; BIC BCOEESMM187; concepto «CUOTA ADCS 2026-27 — tu DNI» (se sustituye «tu DNI» por el número de DNI del socio/a).
+- Datos de pago (públicos en la web): titular Asociación de Doble Caña de Sevilla; Caja Rural; IBAN ES09 3187 0101 0851 5831 1919; BIC BCOEESMM187; concepto «CUOTA ADCS 2026-27 — Primer apellido, segundo apellido, nombre» (en la oferta familiar, ese formato para cada persona, poniendo primero a las mayores de edad).
 - El asistente NO confirma pagos ni la condición de socio/a: eso lo hace la asociación por correo.
 
 ## V Concurso de Oboe y Fagot (ADCS) — https://adcsevilla.es/v-concurso-2026.html
