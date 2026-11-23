@@ -1,12 +1,12 @@
 # Automatizador de altas y renovaciones — Fase 3 (código y documentación)
 
-Estado: **código escrito y revisado solo sintácticamente. Nada se ha ejecutado, instalado ni activado.** Esperando la revisión de Ale. La Fase 4 (puesta en marcha) necesita su aprobación expresa y por separado.
+Estado (23/11/2026): **el motor v1/v2 y las pruebas de la Fase 3 se ejecutaron solo sobre copias (ver 5b); la v3 del motor (lista cerrada de niveles, morado, formato neutro de filas nuevas) y `pruebas-fase4.gs` NO se han ejecutado. Nada está instalado ni activado.** Esperando la revisión de Ale. La Fase 4 (puesta en marcha) necesita su aprobación expresa y por separado.
 
 ## 1. Qué se entrega
 
 | Archivo | Qué es | Estado |
 |---|---|---|
-| `tools/Codigo_Socios_Altas.gs` | Motor completo: altas, renovaciones, HMAC, incidencias, recuperación por fases, control de pagos, borradores de bienvenida, detección de respuestas editadas, marcas pendientes de sincronización | Nuevo. Bloqueado con `const ACTIVADO = false` |
+| `tools/Codigo_Socios_Altas.gs` | Motor completo: altas, renovaciones, HMAC, incidencias, recuperación por fases, control de pagos, borradores de bienvenida, detección de respuestas editadas, marcas pendientes de sincronización | Motor v3 (Fase 4 preparada). Bloqueado con `const ACTIVADO = false`. Vive solo en este repositorio y en proyectos de prueba/producción **separados**; **nunca en el proyecto vinculado a Excel 3, que conserva exclusivamente el script nocturno** (los dos definen `instalarDisparador`) |
 | `tools/gestion-socios-adaptado.gs` | Propuesta de script nocturno adaptado (sin avisos A/B) | Nuevo. **No sustituye** al actual |
 | `tools/copias-seguridad/gestion-socios.2026-11-23.gs` | Copia de seguridad del script nocturno que funciona hoy | Idéntica byte a byte (SHA-256 verificado) |
 | `tools/gestion-socios.gs` | Script nocturno en funcionamiento | **Intacto** |
@@ -115,7 +115,7 @@ Particularidades que debe conocer el revisor:
 - Las pruebas 9a–9d **mantienen la simulación** (modificar la celda de la copia de Excel 3) como comprobación de la huella de identidad; la edición real de Forms se cubre solo en la prueba E.
 - T8 usa una respuesta simulada (ID falso, mismo correo, mismo segundo) frente a una real ya sincronizada. T11 sustituye `escribirX1_` solo en memoria y la restaura siempre.
 
-**Pruebas que NO están preparadas ni ejecutadas y quedan pendientes para la Fase 4** (requieren autorización expresa y no se han escrito):
+**Pruebas pendientes de la Fase 3 — ahora PREPARADAS (no ejecutadas) en `tools/pruebas-fase4.gs`** (solo copias; se pega en el mismo proyecto de pruebas junto a `pruebas-fase3.gs`; cada función en una ejecución aparte, secuencia en la cabecera del archivo). Cubren, en este orden de la lista:
 1. Respuestas **completadas** que se editan después.
 2. Respuestas **PRE** (pre-inscripciones).
 3. **Vencimiento de `SYNC_MAX_MIN`** (respuesta que no llega nunca a Excel 3).
@@ -123,14 +123,68 @@ Particularidades que debe conocer el revisor:
 5. **Borradores de bienvenida** y sus **interrupciones** (creación, reintentos, duplicados).
 6. **Bloqueo `ACTIVADO`** (confirmar que, con `false`, los puntos de entrada no escriben).
 
-## 6. Las decisiones de la Fase 4 (dos pendientes, dos decididas)
+**Formato de filas nuevas (corregido):** al usar una fila sin orden (69–72), `escribirX2_` copiaba el formato de la fila anterior y no neutralizaba su letra; una alta no profesional podía heredar el morado (o el rojo de «JD»). Ahora la fila nueva (solo ella) vuelve a letra por defecto antes de aplicar el morado si es profesor/a. Las filas existentes no se tocan. Pruebas: `p4_N5` (no profesional tras fila morada/roja) y `p4_N6` (profesional tras fila roja), ejecutarlas **antes** de N1–N3. Como el motor escribe siempre en `x2.libres[0]` y `libres` incluye filas prenumeradas (A ocupada) con B:E vacías, la prueba, **solo en la copia**, marca temporalmente esas filas previas con un texto de relleno en C para que la primera libre sea una fila sin orden; pinta la fila anterior; procesa; y **restaura y confirma leyendo de nuevo** los colores originales y el vaciado del relleno. Si la restauración no se confirma: FALLO y no se marca como hecha (descartar y recrear las copias; igual si Apps Script corta por tiempo máximo). Si no es aplicable: PEND. y el estado vuelve a «enviada» (reintentable sin recrear copias). No cambia la lógica de asignación del motor.
+
+Funciones: `p4_U_instrumento` (pura), `p4_A_bloqueo`, `p4_N1…N4` (lista cerrada: «Oboe/Fagot Profesor/a» en G, letra morada en B:E y G y no en A/F, validación de G, filas ajenas intactas, «Titulado» sin morado, nivel no reconocido → incidencia), `p4_P1_edicion_de_completada`, `p4_P2_previas_y_T0`, `p4_P4_sync_primera_respuesta`, `p4_P3_pagos`. Las ediciones se simulan con objetos de respuesta y cambios en la copia de Excel 3 (limitación: no es una edición real con enlace de Forms).
+
+**Defecto encontrado y corregido en el motor (v3):** una fila prenumerada libre puede traer restos de morado. Una alta no profesional que cayera en ella lo conservaba (N3 falló por esto). `formatoX2_` quita ahora, solo en altas no profesionales, el morado exacto (`#9900ff`) de B, C, D, E y G, celda a celda; el rojo de «JD» y cualquier otro color no se tocan. Lleva el identificador `P4_FORMATO_NO_PROFESIONAL_V2`, que `p4_diag_colores()` (solo lectura) comprueba para saber si el proyecto de pruebas tiene el motor actualizado.
+
+**Ejecución encadenada:** `p4_TODAS()` ejecuta U, A, N5, N6, N1, N2, N3, N4, P1, P2, P4 y P3 en ese orden, se detiene en el primer FALLO, excepción o PEND distinto de «Excel 3 aún no refleja…» (que reintenta, sin enviar una segunda respuesta) y reanuda donde se quedó. Un paso solo se da por aprobado con al menos una comprobación correcta y sin FALLO ni PEND; N4, P1, P2, P4 y P3 solo se marcan «hecha» en ese caso (antes lo hacían siempre: P3 se dio por pasada con un PEND). P3 desmarca temporalmente, solo en la copia, una fila de socio anterior si todas están marcadas, y la restaura.
+
+### Resultados de la batería de la Fase 4 (copias; 23/11/2026, 20:54–21:09)
+Todas con 0 FALLOS y 0 pendientes sobre copias recreadas con el motor corregido: U 27 · A 8 · N5 9 (restauración confirmada, 54 filas de relleno) · N6 9 (idem) · N1 10 · N2 10 · N3 10 · N4 6 · P1 15 · P2 5 · P4 4 · P3 15. Cierre: «✔ Batería completa: sin FALLOS ni PEND». Las esperas por la sincronización Forms–Excel 3 fueron de unos 3 minutos tras cada envío. No se tocó el formulario real, ni el script nocturno, ni se activó el motor.
+
+## 6. Las decisiones de la Fase 4 (tres decididas, una aplazada)
 
 1. **Excel 1 como lista maestra**: **CONFIRMADO por Ale el 23/11/2026.** Excel 1 es el archivo «Actualizando lista de socios», pestaña «Lista de socios», con los encabezados en B4, C4 y D4 y los datos hacia abajo (la estructura completa, incluida la posición de los socios de honor, ya quedó inspeccionada en la Fase 1 y es la que usan el motor y las pruebas). Si Excel 1 y Excel 2 no coinciden, manda Excel 1. Queda anotado como confirmado por Ale; no consta aprobación adicional de la Junta.
 2. **Zona horaria del proyecto de Apps Script** (afecta a las 4:00 del nocturno y a las marcas): **DECIDIDA el 23/11/2026 por Ale: Europe/Madrid (GMT+01:00 Madrid)**, la misma que ya exige el comentario de `gestion-socios.gs`. **Verificada por Ale el 23/11/2026 en el proyecto de Apps Script de Excel 3** (el que aloja el nocturno): Madrid. Pendiente: ponerla igual al crear el proyecto de producción de la Fase 4. El código no fija la zona: usa la del proyecto.
 
    **Incidencia del 23/11/2026 (resuelta):** el código del nocturno se borró del proyecto de Excel 3 al pegar el motor y las pruebas. Ale lo restauró desde `tools/gestion-socios.gs` (idéntico a la copia de seguridad del día), `simularTodo` salió sin filas a borrar y volvió a ejecutar `instalarDisparador` (disparador diario `tareaDiaria` a las 4:00). Queda por comprobar que en ese proyecto no conviven el motor y las pruebas con el nocturno: `instalarDisparador` existe en ambos y sería ambiguo.
-3. **Expresiones «profesor» y origen del color morado**: qué textos de instrumento se consideran profesor y de dónde sale el color: pendiente.
-4. **Limpieza de respuestas antiguas del formulario y archivos de Drive**: política y momento: pendiente.
+3. **Profesores/as en Excel 2 y color morado: DECIDIDA por Ale (23/11/2026).** Motor modificado (sin ejecutar); el formulario real lo cambiará Ale.
+
+   **Inspección de Excel 2 (solo lectura, pestaña `202627`):**
+   - El morado es **color de letra `#9900FF`** (RGB 0,6 · 0 · 1), **formato manual**, no formato condicional (la API no devolvió reglas en ninguna pestaña). El fondo de las celdas es blanco.
+   - Se aplica en las columnas **B, C, D, E y G**; A y F no llevan ese color.
+   - Las únicas filas moradas son las de valor exacto `Oboe Profesor/a` o `Fagot Profesor/a` (hoy solo hay dos de oboe). No existen opciones de profesor para otros instrumentos. Leyenda en B73:B75 («Morado: Profesores/Profesionales.»).
+   - El rojo (`#FF0000`, valores `Fagot JD`/`Oboe JD`) es un caso **independiente**: no se modifica ni se amplía su tratamiento en este cambio.
+   - Regla acordada: la fila nueva recibe ese formato **sin depender de que exista otra fila modelo**. (El motor actual copia el fondo de una fila de referencia; no reproduciría el morado. Corregido en el motor: ahora aplica el formato sin fila modelo.)
+
+   **Dos datos distintos que se combinan para el valor de G:** (1) la identificación del socio en «Nivel musical actual» y (2) el instrumento. Oboe + identificación profesional = `Oboe Profesor/a`; fagot + identificación profesional = `Fagot Profesor/a`. Solo esos dos valores reciben el morado. No se crean categorías para otros instrumentos («Otro» y «Ninguno» del instrumento se tratan como hoy).
+
+   **Formulario (hoy):** «Instrumento» es lista (Fagot, Oboe, Otro, Ninguno); «Nivel musical actual» es **texto libre** (sin opciones), por lo que no existe una lista de identificaciones que enumerar.
+
+   **Decisión de Ale: pasar «Nivel musical actual» a opciones cerradas** (acción de Ale en el formulario; **aún no hecha**). El título se mantiene exactamente como `Nivel musical actual` para no alterar el encabezado que usa el automatizador. **Redacción DEFINITIVA fijada por Ale (23/11/2026)**, tal como se publicará (el motor comparará estas cadenas completas, así que no deben cambiarse sin avisar):
+
+   | Opción | Tratamiento |
+   |---|---|
+   | Aficionado/a | No profesional |
+   | Estudiante enseñanzas básicas de música | No profesional |
+   | Estudiante enseñanzas profesionales de música | No profesional (no confundir con «Profesional») |
+   | Estudiante enseñanzas superiores de música | No profesional |
+   | Titulado/a en música | No profesional (decidido por Ale; tener una titulación no implica ejercer) |
+   | Profesor/a (escuela o conservatorio) | **Profesional / profesor** |
+   | Profesional (orquesta o solista) | **Profesional / profesor** |
+      | Otros | No profesional |
+
+   Son **ocho opciones**: la lista definitiva **no incluye «No tengo formación musical»** (se había hablado de añadirla; queda fuera por decisión de Ale; quien no encaje elige «Otros»). No hay opción vacía. La pregunta admite una sola opción.
+
+   **Descripción definitiva de la pregunta:** «Elige la opción que mejor describa tu situación musical actual. Si estás estudiando, indica el nivel que cursas. Si ya has terminado tus estudios, selecciona la opción correspondiente. Si ejerces como profesor/a o trabajas profesionalmente como músico, elige esa opción. Si ninguna de las anteriores se ajusta a tu situación, selecciona "Otros".»
+
+   Estado: redacción fijada; **el cambio en el formulario real aún no está hecho** (lo hace Ale).
+
+   **Criterio para el motor (a aplicar tras aprobación):** son profesionales exactamente «Profesor/a (escuela o conservatorio)» y «Profesional (orquesta o solista)». El tratamiento se aplica solo si el instrumento es oboe o fagot.
+
+   **Decididos (23/11/2026):**
+   - **«Titulado/a en música» NO cuenta como profesor/profesional.**
+   - **Valores que no coinciden con ninguna de las ocho opciones:** el motor NO los toma por no profesionales: abre la incidencia `NIVEL_NO_RECONOCIDO` (borrador de aviso al administrador, sin número, sin escribir nada). Las comparaciones son de cadena completa (sin tildes, mayúsculas ni espacios de más), nunca por palabras sueltas.
+   - **Respuestas históricas de texto libre — análisis de T0 en el código:** no se reprocesan. `inicializar()` fija T0 en la respuesta más reciente y registra todas las existentes como `PRE:`; `procesarNuevas_` solo visita las posteriores a T0. Una respuesta anterior que se edite solo genera el aviso `RESPUESTA_ANTERIOR_EDITADA`: su texto libre nunca llega a `instrumento_`. Solo una respuesta nueva con un nivel fuera de la lista (p. ej. formulario antiguo en caché) acaba en `NIVEL_NO_RECONOCIDO`.
+
+   **Cambios aplicados al motor (sin ejecutar):** lista cerrada `NIVELES_NO_PROFESIONALES`/`NIVELES_PROFESIONALES`; `instrumento_` devuelve `{valor, profesor, nivelDesconocido}`; `formatoX2_` pone letra `#9900ff` en B:E y G solo si `profesor`, sin fila modelo; `bienvenidaActiva_()` envuelve `BIENVENIDA_ACTIVA` (para poder probar el borrador en memoria; en producción sigue en `false`).
+
+   **Alcance de la autorización de la Fase 4 (Ale, 23/11/2026):** solo preparar cambios, revisarlos y probar sobre copias. NO autorizado: modificar el formulario real, ejecutar pruebas sobre documentos reales, activar el motor, instalar disparadores ni modificar el script nocturno. Cada actuación sobre producción requiere su autorización expresa previa. El cambio de «Nivel musical actual» en el formulario real lo hace Ale.
+
+   **Pruebas de formato:** solo sobre copias, nunca sobre los archivos reales.
+4. **Limpieza de respuestas antiguas del formulario y archivos de Drive**: **APLAZADA por Ale (23/11/2026)**; no forma parte de la puesta en marcha.
 
 ## 7. Otros puntos abiertos (propuestas, no decisiones)
 
@@ -141,7 +195,7 @@ Particularidades que debe conocer el revisor:
 - Cuenta que ejecutará el script frente a `ADMIN` (destinatario de avisos).
 - Conservación del HMAC tras el borrado de 5 años de Excel 3.
 - `getRespondentEmail()` con el formulario en modo `RESPONDER_INPUT`: comprobar.
-- Si falla la creación de un borrador de incidencia, el reintento depende del siguiente ciclo.
+- **Si falla la creación del borrador de una incidencia, NO hay reintento automático** (decisión deliberada para no duplicar borradores): la propiedad `INC:` ya está guardada y las pasadas siguientes devuelven `saltada`. Queda con `borrador=false`; `estado()` las cuenta («SIN borrador») y requiere **revisión manual** (avisar al administrador y resolverla).
 - Candados separados entre el script nocturno y el motor (no comparten `LockService`).
 - Política de `T0` (qué se considera «anterior al automatizador»).
 - Actualizar cada curso `HOJA_X2` e `INICIO_CURSO`.

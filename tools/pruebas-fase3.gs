@@ -1,6 +1,7 @@
 /**
  * FASE 3 — PRUEBAS DE LA LÓGICA NUEVA (SOLO SOBRE COPIAS) — v2
- * ESTADO: PREPARADO PARA REVISAR. NO SE HA EJECUTADO. Solo se ejecuta con la autorización expresa de Ale.
+ * ESTADO: la v2 SE EJECUTÓ el 23/11/2026 sobre copias (aprobadas T8, T9b, T9c, T9d, T11 y la de correo; T9a y E fallaron por expectativas erróneas, ya corregidas y NO re-ejecutadas).
+ * Cambio posterior (Fase 4, sin ejecutar): el nivel por defecto de p3Datos_ es ahora una opción válida de la lista cerrada. Solo se ejecuta con la autorización expresa de Ale.
  *
  * CAMBIOS DE LA v2 (revisión del asesor): (1) envío y proceso separados, sin esperas: cada respuesta se registra por ID nada más enviarla y la
  * sincronización con Excel 3 se comprueba en una función repetible; (2) limpieza de borradores reintentable que conserva las referencias;
@@ -104,13 +105,14 @@ function p3T0_(c) { P_().setProperty('T0', String(c.form.getResponses().reduce((
 // =====================================================================================
 //  AUXILIARES
 // =====================================================================================
+var P3_ULTIMO = null;   // resultado de la ÚLTIMA prueba (lo lee p4_TODAS para parar al primer FALLO/PEND.)
 function p3Informe_(nombre) {
-  const T = { ok: 0, fallo: 0, pend: 0 };
+  const T = { ok: 0, fallo: 0, pend: 0, msgs: [] };
   T.ok_ = (n, d) => { T.ok++; Logger.log('OK     ' + n + (d ? ' — ' + d : '')); };
   T.ko_ = (n, d) => { T.fallo++; Logger.log('FALLO  ' + n + (d ? ' — ' + d : '')); };
-  T.pend_ = (n, d) => { T.pend++; Logger.log('PEND.  ' + n + (d ? ' — ' + d : '')); };
+  T.pend_ = (n, d) => { T.pend++; T.msgs.push(String(n)); Logger.log('PEND.  ' + n + (d ? ' — ' + d : '')); };
   T.es = (n, cond, d) => (cond ? T.ok_(n, d) : T.ko_(n, d));
-  T.fin = () => Logger.log('=== ' + nombre + ': ' + T.ok + ' correctas | ' + T.fallo + ' FALLOS | ' + T.pend + ' pendientes ===');
+  T.fin = () => { P3_ULTIMO = { ok: T.ok, fallo: T.fallo, pend: T.pend, msgs: T.msgs }; Logger.log('=== ' + nombre + ': ' + T.ok + ' correctas | ' + T.fallo + ' FALLOS | ' + T.pend + ' pendientes ==='); };
   return T;
 }
 function p3ConTry_(T, fn) {
@@ -121,7 +123,7 @@ function p3Resumen_(c) {
   const x1 = leerX1_(c), x2 = leerX2_(c);
   return { n1: Object.keys(x1.porNum).filter(k => x1.porNum[k].key !== '|').length, n2: Object.keys(x2.porNum).length, libres2: x2.libres.length };
 }
-function p3Datos_(o) { return Object.assign({ nombre: 'Prueba', apellidos: 'Fase Tres', doc: 'TST3000A', dir: 'Calle Prueba 1, 41001 Sevilla', instrumento: 'Oboe', nivel: 'Estudiante' }, o); }
+function p3Datos_(o) { return Object.assign({ nombre: 'Prueba', apellidos: 'Fase Tres', doc: 'TST3000A', dir: 'Calle Prueba 1, 41001 Sevilla', instrumento: 'Oboe', nivel: 'Estudiante enseñanzas profesionales de música' }, o); }
 
 function p3ItemRespuesta_(it, d) {
   const tipo = String(it.getType()), t = it.getTitle(), tutor = /padre|madre|tutor/i.test(t);
