@@ -123,10 +123,12 @@ Particularidades que debe conocer el revisor:
 5. **Borradores de bienvenida** y sus **interrupciones** (creación, reintentos, duplicados).
 6. **Bloqueo `ACTIVADO`** (confirmar que, con `false`, los puntos de entrada no escriben).
 
-## 6. Las cuatro decisiones pendientes de la Fase 4 (NO resueltas)
+## 6. Las decisiones de la Fase 4 (tres pendientes, una decidida)
 
 1. **Confirmación de Excel 1 como lista maestra**: pendiente de que la Junta/Ale lo confirme formalmente.
-2. **Zona horaria del proyecto de Apps Script** (afecta a las 4:00 del nocturno y a las marcas): pendiente de decidir y comprobar.
+2. **Zona horaria del proyecto de Apps Script** (afecta a las 4:00 del nocturno y a las marcas): **DECIDIDA el 23/11/2026 por Ale: Europe/Madrid (GMT+01:00 Madrid)**, la misma que ya exige el comentario de `gestion-socios.gs`. **Verificada por Ale el 23/11/2026 en el proyecto de Apps Script de Excel 3** (el que aloja el nocturno): Madrid. Pendiente: ponerla igual al crear el proyecto de producción de la Fase 4. El código no fija la zona: usa la del proyecto.
+
+   **Incidencia del 23/11/2026 (resuelta):** el código del nocturno se borró del proyecto de Excel 3 al pegar el motor y las pruebas. Ale lo restauró desde `tools/gestion-socios.gs` (idéntico a la copia de seguridad del día), `simularTodo` salió sin filas a borrar y volvió a ejecutar `instalarDisparador` (disparador diario `tareaDiaria` a las 4:00). Queda por comprobar que en ese proyecto no conviven el motor y las pruebas con el nocturno: `instalarDisparador` existe en ambos y sería ambiguo.
 3. **Expresiones «profesor» y origen del color morado**: qué textos de instrumento se consideran profesor y de dónde sale el color: pendiente.
 4. **Limpieza de respuestas antiguas del formulario y archivos de Drive**: política y momento: pendiente.
 
