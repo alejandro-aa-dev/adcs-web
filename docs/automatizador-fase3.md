@@ -123,9 +123,9 @@ Particularidades que debe conocer el revisor:
 5. **Borradores de bienvenida** y sus **interrupciones** (creación, reintentos, duplicados).
 6. **Bloqueo `ACTIVADO`** (confirmar que, con `false`, los puntos de entrada no escriben).
 
-## 6. Las decisiones de la Fase 4 (tres pendientes, una decidida)
+## 6. Las decisiones de la Fase 4 (dos pendientes, dos decididas)
 
-1. **Confirmación de Excel 1 como lista maestra**: pendiente de que la Junta/Ale lo confirme formalmente.
+1. **Excel 1 como lista maestra**: **CONFIRMADO por Ale el 23/11/2026.** Excel 1 es el archivo «Actualizando lista de socios», pestaña «Lista de socios», con los encabezados en B4, C4 y D4 y los datos hacia abajo (la estructura completa, incluida la posición de los socios de honor, ya quedó inspeccionada en la Fase 1 y es la que usan el motor y las pruebas). Si Excel 1 y Excel 2 no coinciden, manda Excel 1. Queda anotado como confirmado por Ale; no consta aprobación adicional de la Junta.
 2. **Zona horaria del proyecto de Apps Script** (afecta a las 4:00 del nocturno y a las marcas): **DECIDIDA el 23/11/2026 por Ale: Europe/Madrid (GMT+01:00 Madrid)**, la misma que ya exige el comentario de `gestion-socios.gs`. **Verificada por Ale el 23/11/2026 en el proyecto de Apps Script de Excel 3** (el que aloja el nocturno): Madrid. Pendiente: ponerla igual al crear el proyecto de producción de la Fase 4. El código no fija la zona: usa la del proyecto.
 
    **Incidencia del 23/11/2026 (resuelta):** el código del nocturno se borró del proyecto de Excel 3 al pegar el motor y las pruebas. Ale lo restauró desde `tools/gestion-socios.gs` (idéntico a la copia de seguridad del día), `simularTodo` salió sin filas a borrar y volvió a ejecutar `instalarDisparador` (disparador diario `tareaDiaria` a las 4:00). Queda por comprobar que en ese proyecto no conviven el motor y las pruebas con el nocturno: `instalarDisparador` existe en ambos y sería ambiguo.
