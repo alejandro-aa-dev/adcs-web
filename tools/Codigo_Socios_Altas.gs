@@ -584,6 +584,33 @@ function procesarUna_(c, r) {
 //  CONTROL DE PAGOS → BORRADOR DE BIENVENIDA (solo borrador; nunca se envía)
 // =====================================================================================
 /**
+ * Fila con la casilla F marcada y SIN operación del formulario (p. ej. renovación por transferencia anotada a mano). El borrador de bienvenida
+ * se dirige al correo de la columna H de Excel 2. Sin correo válido no se crea nada y se avisa al administrador (se reintenta en el siguiente
+ * ciclo, por si se rellena H después). Idempotente por curso y número de socio: PAGO:M<hoja>:<nº> (mismo prefijo PAGO: que usa la limpieza de las pruebas).
+ * Las casillas ya marcadas al inicializar() quedan registradas como hechas (no se generan borradores de golpe de lo anterior).
+ */
+function pagoManual_(r, num, res) {
+  const kp = 'PAGO:M' + HOJA_X2 + ':' + num, e = leeJ_(kp);
+  if (e && e.hecho) { res.yaHechos++; return; }
+  if (e && e.creando) {
+    res.inciertos++;
+    avisoAdmin_('PAGO_INCIERTO:M' + HOJA_X2 + ':' + num, 'BORRADOR_BIENVENIDA_INCIERTO', 'La creación del borrador de bienvenida del socio/a n.º ' + num + ' (anotado a mano) se interrumpió y no se sabe si llegó a crearse. Comprueba Borradores en Gmail; el automatizador no lo repetirá.');
+    return;
+  }
+  if (!bienvenidaActiva_()) { res.pendientesDeActivar++; return; }
+  const mail = String(r[7] || '').trim();
+  if (!/^[^s@,;]+@[^s@,;]+.[^s@,;]+$/.test(mail)) {
+    res.sinEmail++;
+    avisoAdmin_('PAGO_SIN_CORREO:M' + HOJA_X2 + ':' + num, 'PAGO_SIN_CORREO', 'El socio/a n.º ' + num + ' tiene el pago marcado pero la columna H (email) de Excel 2 está vacía o no es válida: no se ha creado el borrador de bienvenida. Rellénala y se creará en el siguiente ciclo.');
+    return;
+  }
+  guardaJ_(kp, { creando: true });
+  const d = GmailApp.createDraft(mail, ASUNTO_BIENVENIDA, PLANTILLA_BIENVENIDA.replace('{nombre}', String(r[2]).trim()).replace('{numero}', String(num)));
+  guardaJ_(kp, { hecho: true, borrador: d.getId() });
+  res.borradores++; res.manuales++;
+}
+
+/**
  * Recorre la zona de socios de Excel 2: por cada casilla F marcada por el tesorero cuyo socio tenga una operación COMPLETADA de este curso
  * (respuesta desde INICIO_CURSO), crea UN borrador de bienvenida dirigido al correo de esa respuesta. Las filas marcadas sin operación del
  * automatizador (socios anteriores) se ignoran y solo se cuentan. Idempotente por respuesta (PAGO:<id>): «creando» se escribe ANTES del borrador;
@@ -591,13 +618,13 @@ function procesarUna_(c, r) {
  * Desmarcar la casilla no borra ni modifica nada. Con BIENVENIDA_ACTIVA = false no crea ningún borrador y solo cuenta.
  */
 function controlPagos_(c) {
-  const res = { marcados: 0, sinOperacion: 0, yaHechos: 0, pendientesDeActivar: 0, borradores: 0, inciertos: 0, sinCorreo: 0 };
+  const res = { marcados: 0, sinOperacion: 0, yaHechos: 0, pendientesDeActivar: 0, borradores: 0, inciertos: 0, sinCorreo: 0, manuales: 0, sinEmail: 0 };
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return { bloqueado: true };
   try {
     const h = c.h2, x2 = leerX2_(c), fin = x2.leyenda ? x2.leyenda - 1 : h.getLastRow();
     if (fin < X2_PRIMERA) return res;
-    const v = h.getRange(X2_PRIMERA, 1, fin - X2_PRIMERA + 1, 7).getValues();
+    const v = h.getRange(X2_PRIMERA, 1, fin - X2_PRIMERA + 1, 8).getValues();   // A–G del motor + H «email» (solo para renovaciones anotadas a mano)
     const props = P_().getProperties(), porNum = {};                  // última operación completada de este curso por número de socio
     Object.keys(props).forEach(k => {
       if (k.indexOf('OP:') !== 0) return;
@@ -610,7 +637,8 @@ function controlPagos_(c) {
       if (r[5] !== true) return;
       res.marcados++;
       const num = numero_(r[1]), op = num === null ? null : porNum[num];
-      if (!op) { res.sinOperacion++; return; }
+      if (num === null) { res.sinOperacion++; return; }
+      if (!op) { pagoManual_(r, num, res); return; }
       const kp = 'PAGO:' + op.id, e = leeJ_(kp);
       if (e && e.hecho) { res.yaHechos++; return; }
       if (e && e.creando) {
@@ -651,6 +679,12 @@ function inicializar() {
   resp.forEach(r => p.setProperty('PRE:' + r.getId(), '1'));
   p.setProperty('T0', String(resp.reduce((m, r) => Math.max(m, r.getTimestamp().getTime()), 0)));
   p.setProperty('MAXNUM', String(leerX1_(c).maxOrd));
+  let previos = 0;                                                  // casillas F ya marcadas ahora: no generan borrador después
+  const x2 = leerX2_(c), fin2 = x2.leyenda ? x2.leyenda - 1 : c.h2.getLastRow();
+  if (fin2 >= X2_PRIMERA) c.h2.getRange(X2_PRIMERA, 1, fin2 - X2_PRIMERA + 1, 6).getValues().forEach(r => {
+    const n = numero_(r[1]); if (r[5] === true && n !== null) { guardaJ_('PAGO:M' + HOJA_X2 + ':' + n, { hecho: true, previo: true }); previos++; }
+  });
+  Logger.log('Casillas de pago ya marcadas registradas como hechas: ' + previos + '.');
   Logger.log('Inicializado. Respuestas previas registradas: ' + resp.length + '.');
 }
 

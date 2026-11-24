@@ -355,6 +355,9 @@ function p4_P3_pagos() {
     const fila = id => { const o = leeJ_('OP:' + id); const e = leerX2_(c).porNum[o.num]; return { num: o.num, f: e.fila }; };
     const marca = (id, v) => { const r = fila(id); c.h2.getRange(r.f, 6).setValue(v); SpreadsheetApp.flush(); return r; };
     const desmarcar = () => [id1, id2, id3].forEach(id => { try { marca(id, false); } catch (e) {} });
+    const x2i = leerX2_(c), nH = (x2i.leyenda ? x2i.leyenda - 1 : c.h2.getLastRow()) - X2_PRIMERA + 1;
+    const rangoH = nH > 0 ? c.h2.getRange(X2_PRIMERA, 8, nH, 1) : null, H0 = rangoH ? rangoH.getValues() : [];
+    if (rangoH) { rangoH.clearContent(); SpreadsheetApp.flush(); }                   // en la COPIA: ningún email real (p. ej. junta) puede generar borradores en esta prueba; se restauran al final
     try {
       // 0) base
       const r0 = controlPagos_(c);
@@ -396,22 +399,42 @@ function p4_P3_pagos() {
       controlPagos_(c2);
       T.es('sin correo repetido: sin aviso nuevo', p4NAv_() === nAv3 + 1);
       marca(id3, false);
-      // 6) fila marcada SIN operación del automatizador (socio anterior): se ignora y se cuenta
+      // 6) fila marcada SIN operación del formulario (renovación anotada a mano): usa el email de la columna H de Excel 2
       const x2 = leerX2_(c), ops = {}; Object.keys(P_().getProperties()).forEach(k => { if (k.indexOf('OP:') === 0) { try { const o = JSON.parse(P_().getProperty(k)); if (o.num) ops[o.num] = true; } catch (e) {} } });
       const v = c.h2.getRange(X2_PRIMERA, 1, (x2.leyenda || c.h2.getLastRow() + 1) - X2_PRIMERA, 7).getValues();
       let fAnt = 0; v.forEach((r, i) => { if (!fAnt && numero_(r[1]) !== null && r[5] === false && !ops[numero_(r[1])]) fAnt = X2_PRIMERA + i; });
-      let forzada = false;                                                           // si todas las filas anteriores están marcadas, se desmarca UNA temporalmente (solo en la copia) y se restaura
       if (!fAnt) v.forEach((r, i) => { if (!fAnt && numero_(r[1]) !== null && r[5] === true && !ops[numero_(r[1])]) fAnt = X2_PRIMERA + i; });
-      if (fAnt && c.h2.getRange(fAnt, 6).getValue() === true) { c.h2.getRange(fAnt, 6).setValue(false); SpreadsheetApp.flush(); forzada = true; }
       if (!fAnt) T.pend_('no hay en la copia ninguna fila de socio anterior (con número y sin operación del automatizador) para esta comprobación');
       else {
-        const rb = controlPagos_(c);
-        c.h2.getRange(fAnt, 6).setValue(true); SpreadsheetApp.flush();
-        const ra = controlPagos_(c);
-        c.h2.getRange(fAnt, 6).setValue(forzada); SpreadsheetApp.flush();             // vuelve a su valor original (marcada si se desmarcó solo para la prueba)
-        T.es('socio anterior marcado: se cuenta como «sin operación» y no genera borrador', ra.sinOperacion === rb.sinOperacion + 1 && ra.borradores === 0);
+        const cF = c.h2.getRange(fAnt, 6), cH = c.h2.getRange(fAnt, 8), f0 = cF.getValue(), h0 = cH.getValue();   // valores originales: se restauran al final
+        const numA = numero_(c.h2.getRange(fAnt, 2).getValue()), nomA = String(c.h2.getRange(fAnt, 3).getValue()).trim(), kM = 'PAGO:M' + HOJA_X2 + ':' + numA;
+        const EMAIL_PRUEBA = 'prueba.pago.manual@example.com';
+        try {
+          const kAv = 'AV:PAGO_SIN_CORREO:M' + HOJA_X2 + ':' + numA, av0 = leeJ_(kAv);   // si esta fila ya estaba marcada, los pasos anteriores (con H vacía) pudieron crear ya su aviso: se parte de cero
+          if (av0) { try { if (typeof av0.borrador === 'string') GmailApp.getDraft(av0.borrador).deleteDraft(); } catch (e) {} P_().deleteProperty(kAv); }
+          cF.setValue(false); cH.setValue(''); SpreadsheetApp.flush();
+          const rb = controlPagos_(c);
+          cF.setValue(true); SpreadsheetApp.flush();
+          const nAvM = p4NAv_(), ra = controlPagos_(c);
+          T.es('manual sin email (columna H vacía): se cuenta, NO hay borrador ni PAGO y se crea UN aviso PAGO_SIN_CORREO', ra.sinEmail === rb.sinEmail + 1 && ra.borradores === 0 && !leeJ_(kM) && p4NAv_() === nAvM + 1 && p4TipoAviso_('PAGO_SIN_CORREO:M' + HOJA_X2 + ':' + numA) === 'PAGO_SIN_CORREO');
+          cH.setValue('esto no es un correo'); SpreadsheetApp.flush();
+          const rInv = controlPagos_(c);
+          T.es('manual con email no válido: tampoco crea borrador y no repite el aviso', rInv.borradores === 0 && !leeJ_(kM) && p4NAv_() === nAvM + 1);
+          cH.setValue(EMAIL_PRUEBA); SpreadsheetApp.flush();
+          const rOk = controlPagos_(c), pm = leeJ_(kM);
+          T.es('manual con email: se crea UN borrador y el estado queda «hecho» con su ID', rOk.borradores === 1 && rOk.manuales === 1 && !!pm && pm.hecho === true && typeof pm.borrador === 'string');
+          let mm = null; try { mm = GmailApp.getDraft(pm.borrador).getMessage(); } catch (e) {}
+          T.es('el borrador va al email de la columna H, con asunto de bienvenida, nombre y número', !!mm && String(mm.getTo()).toLowerCase().indexOf(EMAIL_PRUEBA) >= 0 && mm.getSubject() === ASUNTO_BIENVENIDA && mm.getPlainBody().indexOf('n.º ' + numA) >= 0 && mm.getPlainBody().indexOf(nomA) >= 0 && mm.getPlainBody().indexOf('{') < 0);
+          const rRep = controlPagos_(c);
+          cF.setValue(false); SpreadsheetApp.flush(); cF.setValue(true); SpreadsheetApp.flush();
+          const rRep2 = controlPagos_(c);
+          T.es('manual repetido, o desmarcar y volver a marcar: SIN borrador nuevo', rRep.borradores === 0 && rRep2.borradores === 0 && leeJ_(kM).borrador === pm.borrador);
+        } finally {
+          cH.setValue(h0); cF.setValue(f0); SpreadsheetApp.flush();                    // la fila vuelve a su estado original
+        }
       }
     } finally {
+      if (rangoH) { rangoH.setValues(H0); SpreadsheetApp.flush(); }
       bienvenidaActiva_ = original;                                                   // se restaura SIEMPRE
       desmarcar();
     }
@@ -419,6 +442,28 @@ function p4_P3_pagos() {
     if (T.fallo === 0 && T.pend === 0) p3Hecha_('P3');
   });
   bienvenidaActiva_ = original;
+}
+
+/**
+ * Deja P3 lista para repetirla SIN rehacer N1–N3: elimina los borradores y propiedades que creó P3 (PAGO:… y los avisos AV:PAGO_…) y borra su estado.
+ * Solo afecta a las copias (propiedades del proyecto de pruebas y borradores de la prueba por ID). Si algún borrador no se puede eliminar o es
+ * incierto, CONSERVA su propiedad y avisa: en ese caso, revisar Borradores a mano.
+ */
+function p4_reiniciarP3() {
+  const p = P_(), props = p.getProperties();
+  let ids; try { ids = GmailApp.getDrafts().map(d => d.getId()); } catch (e) { Logger.log('No se pudo consultar Gmail: no se borra nada.'); return; }
+  let borr = 0, conservadas = 0, props0 = 0;
+  Object.keys(props).forEach(k => {
+    if (k.indexOf('PAGO:') !== 0 && k.indexOf('AV:PAGO_') !== 0) return;
+    let o = null; try { o = JSON.parse(props[k]); } catch (e) { conservadas++; return; }
+    const ref = p3RefBorrador_(k, o);
+    if (ref && ref.incierto) { conservadas++; return; }
+    if (ref && ids.indexOf(ref.id) >= 0) { try { GmailApp.getDraft(ref.id).deleteDraft(); borr++; } catch (e) { conservadas++; return; } }
+    p.deleteProperty(k); props0++;
+  });
+  const env = p3Env_(); delete env.P3; guardaJ_('P3_ENV', env);
+  const hechos = leeJ_('P3_RUN4') || {}; delete hechos.P3; guardaJ_('P3_RUN4', hechos);
+  Logger.log('P3 reiniciada: borradores eliminados ' + borr + ' | propiedades quitadas ' + props0 + ' | conservadas (revisar Borradores a mano) ' + conservadas + '. Ya puedes relanzar p4_SOLO_PAGOS.');
 }
 
 // =====================================================================================
@@ -498,6 +543,9 @@ function p4FilaNueva_(etiqueta, profesor, previaMorada) {
 // =====================================================================================
 //  EJECUCIÓN ENCADENADA — se para al primer problema
 // =====================================================================================
+let P4_SOLO = null;                                                                    // si no es null, p4_TODAS solo ejecuta estos pasos (ver p4_SOLO_PAGOS)
+function p4_SOLO_PAGOS() { P4_SOLO = ['N1', 'N2', 'N3', 'P3']; try { p4_TODAS(); } finally { P4_SOLO = null; } }
+
 function p4_TODAS() {
   const t0 = Date.now(), LIMITE = 270000, ESPERA = 15000;                              // margen sobre los 6 min de Apps Script
   const quedan = () => LIMITE - (Date.now() - t0);
@@ -524,7 +572,7 @@ function p4_TODAS() {
   ];
   const hechos = leeJ_('P3_RUN4') || {};
   for (const p of pasos) {
-    if (hechos[p.n]) continue;
+    if (hechos[p.n] || (P4_SOLO && P4_SOLO.indexOf(p.n) < 0)) continue;
     if (quedan() < 90000) return stop(p.n, 'sin tiempo en esta ejecución (no es un fallo)');
     if (p.pura) { if (!ejecutar(p.n, p.pura)) return; hechos[p.n] = 1; guardaJ_('P3_RUN4', hechos); continue; }
     const e = p3Env_()[p.n];
@@ -535,7 +583,7 @@ function p4_TODAS() {
     if (p.env && (p3Env_()[p.n] || {}).estado !== 'hecha') return stop(p.n, 'terminó sin FALLOS pero NO quedó marcada como hecha: no se da por aprobada');
     hechos[p.n] = 1; guardaJ_('P3_RUN4', hechos);
   }
-  Logger.log('✔ Batería completa: sin FALLOS ni PEND. Siguiente: p3_borrarCopias (repetir hasta «todo limpio»).');
+  Logger.log('✔ ' + (P4_SOLO ? 'Pasos ' + P4_SOLO.join(', ') + ' (NO es la batería completa)' : 'Batería completa') + ': sin FALLOS ni PEND. Siguiente: p3_borrarCopias (repetir hasta «todo limpio»).');
 }
 
 // =====================================================================================
