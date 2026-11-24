@@ -58,11 +58,16 @@ const FASES = ['leida', 'asignado', 'excel1', 'excel2', 'completada'];
 // ---------- Parámetros nuevos de la Fase 3 (valores PROVISIONALES, a confirmar por Ale) ----------
 const SYNC_MAX_MIN = 60;                     // minutos que se espera a que Excel 3 refleje la marca temporal de una respuesta antes de abrir incidencia
 const INICIO_CURSO = new Date(2026, 8, 11);  // CAMBIA CADA CURSO (mismo valor que INICIO_CURSO_AVISOS del script nocturno). Los pagos solo se enlazan con respuestas desde esta fecha
-const BIENVENIDA_ACTIVA = false;             // true solo cuando Ale haya aprobado el TEXTO de bienvenida (apartado del control de pagos)
+const BIENVENIDA_ACTIVA = true;              // true solo cuando Ale haya aprobado el TEXTO de bienvenida (apartado del control de pagos)
 const ASUNTO_BIENVENIDA = 'Bienvenido/a a la ADCS';
-const PLANTILLA_BIENVENIDA =                 // TEXTO PROVISIONAL: lo aprueba Ale. {nombre} y {numero} se sustituyen
-  '[TEXTO PROVISIONAL — sustituir por el texto aprobado por la Junta antes de enviar]\n\n' +
-  'Hola, {nombre}:\n\nHemos registrado el pago de tu cuota (socio/a n.º {numero}). ¡Bienvenido/a a la ADCS!\n';
+const PLANTILLA_BIENVENIDA =                 // Texto aprobado por Ale. {nombre} y {numero} se sustituyen (cada uno aparece UNA sola vez: replace solo cambia la primera aparición)
+  'Hola, {nombre}:\n\n' +
+  'Hemos registrado el pago de tu cuota. ¡Muchas gracias y bienvenido/a a la ADCS!\n\n' +
+  'Tu número de socio/a es el {numero}. Te recomendamos guardarlo, porque puede hacerte falta si nos escribes.\n\n' +
+  'Cualquier duda o cambio en tus datos puedes comunicárnoslo respondiendo a este correo.\n\n' +
+  'Un cordial saludo,\n\n' +
+  'Irene Pérez Cantillón,\nSecretaria de la ADCS\n\n' +
+  'ASOCIACIÓN DE DOBLE CAÑA DE SEVILLA (ADCS)\nwww.adcsevilla.es\n';
 
 /** Permite a las pruebas sustituir en memoria este interruptor (una const no se puede reasignar). Producción: devuelve BIENVENIDA_ACTIVA. */
 function bienvenidaActiva_() { return BIENVENIDA_ACTIVA; }
@@ -599,7 +604,7 @@ function pagoManual_(r, num, res) {
   }
   if (!bienvenidaActiva_()) { res.pendientesDeActivar++; return; }
   const mail = String(r[7] || '').trim();
-  if (!/^[^s@,;]+@[^s@,;]+.[^s@,;]+$/.test(mail)) {
+  if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(mail)) {
     res.sinEmail++;
     avisoAdmin_('PAGO_SIN_CORREO:M' + HOJA_X2 + ':' + num, 'PAGO_SIN_CORREO', 'El socio/a n.º ' + num + ' tiene el pago marcado pero la columna H (email) de Excel 2 está vacía o no es válida: no se ha creado el borrador de bienvenida. Rellénala y se creará en el siguiente ciclo.');
     return;
