@@ -18,7 +18,7 @@ Sitio web estático de la **Asociación de Doble Caña de Sevilla (ADCS)**, enti
 | **SEO y redes sociales** | ✅ Hecho | `description`, `canonical`, Open Graph y Twitter Card en las 18 páginas + JSON-LD en la portada |
 | **`robots.txt` / `sitemap.xml`** | ✅ Hecho | 12 URLs públicas; `/socios/` excluido e marcado `noindex` |
 | **Página 404** | ✅ Hecha | `404.html` + `ErrorDocument` en `.htaccess` |
-| **Fotos de junta** | ⏳ Parcial | Irene, Jacobo y Nuria en `assets/img/junta/` (recorte cuadrado 640×640, mismo encuadre) — faltan Johanna, Jesús Manuel y Alejandro |
+| **Fotos de junta** | ⏳ Parcial | Irene, Jacobo, Nuria, Johanna, Alejandro y Jesús Manuel en `assets/img/junta/` (recorte cuadrado 640×640, mismo encuadre) |
 | **Área de socios** | 🔄 Reestructurada (Fase 1) | Multi-página en `/socios/`, contenido de ejemplo. Pendiente: Cloudflare Access (Fase 2) y contenido real |
 | **GitHub Pages** | ❌ Pendiente | Repositorio en origin/main, pero DNS no apunta aún |
 | **Validación móvil** | ✅ Verificado | 19 páginas × 4 anchos (320/375/414/768 px): sin desbordamiento horizontal |
@@ -54,6 +54,7 @@ ADCS Web/
 │   ├── cv-alejandro-alvarez-asencio.html ✅ CV especial — Falta su foto
 │   ├── cv-jacobo-diaz-giraldez.html    ✅ CV especial — Sin placeholders
 │   ├── cv-nuria-ferrero-lopez.html     ✅ CV especial — Sin placeholders
+│   ├── cv-jesus-manuel-moreno-gonzalez.html ✅ CV especial — Sin placeholders
 │   └── 404.html                        ✅ Página de error (no indexada, rutas absolutas)
 │
 ├── 🔑 ÁREA DE SOCIOS (`/socios/`) — Fase 1: estructura + contenido de ejemplo,
@@ -104,7 +105,7 @@ ADCS Web/
   - Qué va: Foto histórica de la ADCS
 - **Fotos de junta:** 6 miembros — **FALTAN 3 FOTOS**
   - Existen: `irene.jpg`, `jacobo.jpg` y `nuria.jpg` en `assets/img/junta/`
-  - Faltan: Johanna, Jesús Manuel, Alejandro (siguen con placeholder de círculo)
+  - Jesús Manuel: `jesus-manuel.jpg` añadida (25/11/2026); su tarjeta enlaza a `cv-jesus-manuel-moreno-gonzalez.html`
   - Las tarjetas con foto enlazan a su página de CV
 - **Nav activo:** Sí
 
@@ -153,7 +154,8 @@ ADCS Web/
 ### 9. `cv-*.html` — CV de la junta (páginas especiales)
 - **Estado:** ✅ Completas (4 páginas)
 - **Páginas:** `cv-irene-perez-cantillon.html`, `cv-alejandro-alvarez-asencio.html`,
-  `cv-jacobo-diaz-giraldez.html`, `cv-nuria-ferrero-lopez.html`
+  `cv-jacobo-diaz-giraldez.html`, `cv-nuria-ferrero-lopez.html`,
+  `cv-jesus-manuel-moreno-gonzalez.html`
 - **Estructura común:** cabecera con foto circular, nombre, cargo e instrumento +
   tres secciones fijas: «Formación académica», «Carrera como intérprete» y
   «Trayectoria docente»
@@ -404,7 +406,7 @@ Ubicación esperada: `assets/img/junta/[nombre].jpg`
 |--------|-----|------|--------|
 | Johanna Suárez González | Presidenta | `johanna.jpg` | ❌ Falta |
 | Irene Pérez Cantillón | Secretaria | `irene.jpg` | ✅ Existe (72 KB, 640×640) |
-| Jesús Manuel Moreno González | Tesorero | `jesus-manuel.jpg` | ❌ Falta |
+| Jesús Manuel Moreno González | Tesorero | `jesus-manuel.jpg` | ✅ Existe (640×640) |
 | Jacobo Díaz Giráldez | Vocal | `jacobo.jpg` | ✅ Existe (81 KB, 640×640) |
 | Alejandro Álvarez Asencio | Vocal (desarrollador web) | `alejandro.jpg` | ❌ Falta |
 | Nuria Ferrero López | Vocal | `nuria.jpg` | ✅ Existe (95 KB, 640×640) |
@@ -573,9 +575,8 @@ Para poder proteger `/socios/*` con Cloudflare Access, el DNS de `adcsevilla.es`
 4. **Configurar dominio `adcsevilla.es`** apuntando al hosting definitivo (Hostalia)
 
 ### 🟡 Importante (mejora visual)
-5. **Subir 3 fotos de junta directiva** faltantes
-   - Ubicación esperada: `assets/img/junta/[nombre].jpg`
-   - Faltan: Johanna, Jesús Manuel, Alejandro
+5. **Fotos de junta directiva:** ya están las seis (Jesús Manuel añadida el 25/11/2026)
+   - Ubicación: `assets/img/junta/[nombre].jpg`
    - Encuadre a replicar: recorte cuadrado 640×640, ojos a ~27-31 % de la altura y
      distancia entre ojos y mentón de ~15 % de la altura (así todas las fotos
      tienen la misma cercanía a la cara); el instrumento se incluye si cabe
