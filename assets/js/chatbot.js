@@ -70,7 +70,7 @@
   // ---- interfaz ----
   var boton = el('button', 'adcs-chat-btn', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'adcs-chat-panel' });
   boton.innerHTML = '<span aria-hidden="true">💬</span><span class="adcs-chat-btn-txt">Pregúntanos</span>';
-  boton.setAttribute('aria-label', 'Abrir el asistente virtual de la ADCS');
+  boton.setAttribute('aria-label', 'Pregúntanos: abrir el asistente virtual de la ADCS');
 
   var panel = el('div', 'adcs-chat-panel', { id: 'adcs-chat-panel', role: 'dialog', 'aria-label': 'Asistente virtual de la ADCS', hidden: '' });
   panel.innerHTML =
@@ -178,12 +178,12 @@
 
   function abrir() {
     panel.hidden = false; boton.setAttribute('aria-expanded', 'true');
-    boton.setAttribute('aria-label', 'Cerrar el asistente virtual de la ADCS');
+    boton.setAttribute('aria-label', 'Pregúntanos: cerrar el asistente virtual de la ADCS');
     if (estado.aceptado) { iniciar(); entrada.focus(); } else { mostrarAviso(); }
   }
   function cerrar() {
     panel.hidden = true; boton.setAttribute('aria-expanded', 'false');
-    boton.setAttribute('aria-label', 'Abrir el asistente virtual de la ADCS'); boton.focus();
+    boton.setAttribute('aria-label', 'Pregúntanos: abrir el asistente virtual de la ADCS'); boton.focus();
   }
   boton.addEventListener('click', function () { if (panel.hidden) { abrir(); } else { cerrar(); } });
   panel.querySelector('.adcs-chat-x').addEventListener('click', cerrar);

@@ -55,13 +55,8 @@
 .aniv-banner{margin-top:3rem;display:inline-flex;align-items:center;gap:0.75rem;background:linear-gradient(90deg,var(--naranja-light),var(--fagot-light));border:1.5px solid var(--borde);border-radius:999px;padding:0.6rem 1.5rem}
 .aniv-banner span{font-size:0.85rem;font-weight:600;color:var(--naranja-dark)}
 .aniv-banner .pill{background:var(--naranja);color:var(--texto);font-size:0.8rem;font-weight:700;padding:0.2rem 0.7rem;border-radius:999px}
-.fb-noticias{margin:3rem auto 0;max-width:520px;background:#fff;border:1.5px solid var(--borde);border-radius:1.5rem;padding:1.5rem}
-.fb-titulo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--texto);margin-bottom:0.5rem}
-.fb-texto{color:var(--gris);font-size:0.9rem;line-height:1.6;margin-bottom:1rem}
-.fb-boton{background:var(--naranja);color:var(--texto);font:inherit;font-weight:700;border:0;border-radius:999px;padding:0.7rem 1.5rem;cursor:pointer}
-.fb-boton:hover{filter:brightness(0.95)}
-.fb-alt{margin-top:0.9rem;font-size:0.85rem}
-.fb-noticias iframe{display:block;width:100%;max-width:500px;height:600px;border:0;margin:0 auto}
+.portada-actividades{background:#fafafa;border-top:1px solid var(--borde)}
+.portada-act-mas{margin-top:2rem}
 .seo-texto{background:#fff}
 .seo-bloque{max-width:760px}
 .seo-bloque + .seo-bloque{margin-top:3rem}
@@ -108,21 +103,21 @@
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <nav class="topnav">
-  <a href="index.html" class="nav-logo-link" aria-label="Inicio ADCS">
+  <a href="./" class="nav-logo-link" aria-label="ADCS Sevilla – Inicio">
     <img src="assets/img/logo-claro.png" class="logo-img" width="600" height="457" alt=""/>
   </a>
   <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links" onclick="var n=document.getElementById('nav-links'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Cerrar menú de navegación':'Abrir menú de navegación')">☰</button>
   <div class="nav-links" id="nav-links">
-    <a href="index.html" class="active">Inicio</a>
+    <a href="./" class="active">Inicio</a>
     <a href="quienes-somos.html">Quiénes somos</a>
     <a href="hazte-socio.html">Hazte socio/a</a>
     <a href="proximas-actividades.html">Próximas actividades</a>
-    <a href="v-concurso-2026.html">V Concurso 2026</a>
+    <a href="v-concurso-2027.html">V Concurso 2027</a>
     <a href="vii-encuentro-15.html">VII Encuentro</a>
     <a href="asociaciones.html">Asociaciones</a>
     <a href="patrocinadores.html">Patrocinadores</a>
     <a href="recursos.html">Recursos</a>
-    <a href="socios/index.html">🔑 Área de socios</a>
+    <a href="socios/">🔑 Área de socios</a>
   </div>
 </nav>
 
@@ -134,7 +129,7 @@
     <h1>Asociación de<br/><span class="naranja">Doble Caña</span><br/>de <span class="fagot">Sevilla</span></h1>
     <p class="hero-sub">Uniendo al profesorado y al alumnado de <span class="oboe">oboe</span> y <span class="fagot">fagot</span> de Sevilla y su provincia para crecer en lo musical y en lo personal desde 2010.</p>
     <div class="hero-ctas">
-      <a class="btn-primary" href="hazte-socio.html">Hazte socio/a 2026/27</a>
+      <a class="btn-primary" href="hazte-socio.html">Hazte socio/a 2026/27 · desde 20 €</a>
       <a class="btn-outline" href="quienes-somos.html">Conoce a la ADCS</a>
     </div>
     <div class="hero-stats">
@@ -144,17 +139,29 @@
       <div class="stat"><span class="stat-num">9</span><div class="stat-label">ediciones del ciclo de cámara José Antonio Pérez Madrigal</div></div>
     </div>
     <div class="aniv-banner">
-      <span class="pill">🎉 2010–2025</span>
-      <span>¡Celebramos nuestro 15º aniversario!</span>
-    </div>
-    <div class="fb-noticias" id="fb-noticias">
-      <h2 class="fb-titulo">Últimas noticias</h2>
-      <p class="fb-texto">Las publicaciones más recientes de nuestra página de Facebook. Al mostrarlas, Facebook (Meta) recibirá tu visita y podrá instalar sus propias cookies.</p>
-      <button type="button" class="fb-boton" id="fb-cargar">Mostrar noticias de Facebook</button>
-      <p class="fb-alt"><a href="https://www.facebook.com/adcsevilla/" target="_blank" rel="noopener noreferrer">O abre nuestra página de Facebook</a></p>
+      <span class="pill"><span aria-hidden="true">🎉</span> 2010–2025</span>
+      <span>15 años de ADCS</span>
     </div>
   </div>
 </section>
+
+<!-- PRÓXIMAS ACTIVIDADES: se rellena sola desde assets/data/actividades.json (assets/js/sitio.js).
+     Solo muestra las que aún no han pasado; si no hay ninguna, la sección no aparece. -->
+<section class="portada-actividades" id="portada-actividades" aria-labelledby="titulo-portada-act" hidden>
+  <div class="container">
+    <div class="section-tag tag-fagot">En el calendario</div>
+    <h2 class="section-title" id="titulo-portada-act">Próximas <span class="accent">actividades</span></h2>
+    <div class="act-lista"></div>
+    <p class="portada-act-mas"><a class="btn-outline" href="proximas-actividades.html">Ver todas las actividades</a></p>
+  </div>
+</section>
+<noscript>
+  <section class="portada-actividades">
+    <div class="container">
+      <p><a class="btn-outline" href="proximas-actividades.html">Consulta nuestras próximas actividades</a></p>
+    </div>
+  </section>
+</noscript>
 
 <section class="seo-texto" aria-labelledby="que-es-adcs">
   <div class="container">
@@ -166,7 +173,7 @@
     <div class="seo-bloque">
       <div class="section-tag tag-oboe">Actividades</div>
       <h2 class="section-title">Actividades para <span class="accent">oboístas y fagotistas</span></h2>
-      <p>Organizamos <a href="vii-encuentro-15.html">encuentros de oboe y fagot</a>, <a href="v-concurso-2026.html">concursos</a>, el ciclo de música de cámara «José Antonio Pérez Madrigal», masterclasses y talleres, además de actividades de convivencia entre estudiantes, profesorado y aficionados. Puedes conocer nuestra trayectoria en <a href="quienes-somos.html">Quiénes somos</a>.</p>
+      <p>Organizamos <a href="vii-encuentro-15.html">encuentros de oboe y fagot</a>, <a href="v-concurso-2027.html">concursos</a>, el ciclo de música de cámara «José Antonio Pérez Madrigal», masterclasses y talleres, además de actividades de convivencia entre estudiantes, profesorado y aficionados. Puedes conocer nuestra trayectoria en <a href="quienes-somos.html">Quiénes somos</a>.</p>
     </div>
     <div class="seo-bloque">
       <div class="section-tag tag-fagot">Únete</div>
@@ -187,58 +194,46 @@
       </div>
       <p>Asociación sin ánimo de lucro fundada en 2010 que une al profesorado y al alumnado de oboe y fagot de Sevilla y su provincia.</p>
       <div class="footer-social">
-        <a href="https://www.facebook.com/adcsevilla/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
-        <a href="https://www.instagram.com/adcsevilla/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📸</a>
-        <a href="https://www.whatsapp.com/channel/0029Va8ocKGGJP8EXYqmqn34" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>
-        <a href="mailto:oboeyfagotsevilla@gmail.com" aria-label="Email">✉️</a>
+        <a href="https://www.facebook.com/adcsevilla/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de la ADCS"><span aria-hidden="true">📘</span></a>
+        <a href="https://www.instagram.com/adcsevilla/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de la ADCS"><span aria-hidden="true">📸</span></a>
+        <a href="https://www.whatsapp.com/channel/0029Va8ocKGGJP8EXYqmqn34" target="_blank" rel="noopener noreferrer" aria-label="Canal de WhatsApp de la ADCS"><span aria-hidden="true">💬</span></a>
+        <a href="mailto:oboeyfagotsevilla@gmail.com" aria-label="Escribir un correo a la ADCS"><span aria-hidden="true">✉️</span></a>
       </div>
     </div>
-    <div class="footer-col">
-      <h2>Navegación</h2>
+    <nav class="footer-col" aria-label="Navegación del pie">
+      <p class="footer-titulo">Navegación</p>
       <ul>
-        <li><a href="index.html">Inicio</a></li>
+        <li><a href="./">Inicio</a></li>
         <li><a href="quienes-somos.html">Quiénes somos</a></li>
         <li><a href="hazte-socio.html">Hazte socio/a</a></li>
         <li><a href="proximas-actividades.html">Próximas actividades</a></li>
-        <li><a href="v-concurso-2026.html">V Concurso 2026</a></li>
-        <li><a href="vii-encuentro-15.html">VII Encuentro 15º</a></li>
+        <li><a href="v-concurso-2027.html">V Concurso 2027</a></li>
+        <li><a href="vii-encuentro-15.html">VII Encuentro</a></li>
       </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Más</h2>
+    </nav>
+    <nav class="footer-col" aria-label="Más enlaces">
+      <p class="footer-titulo">Más</p>
       <ul>
         <li><a href="asociaciones.html">Asociaciones</a></li>
         <li><a href="patrocinadores.html">Patrocinadores</a></li>
         <li><a href="recursos.html">Recursos</a></li>
-        <li><a href="socios/index.html">🔑 Área de socios</a></li>
+        <li><a href="socios/">🔑 Área de socios</a></li>
         <li><a href="mailto:oboeyfagotsevilla@gmail.com">Contacto</a></li>
       </ul>
-    </div>
+    </nav>
   </div>
   <div class="footer-bottom">
-    <div>© 2026 Asociación de Doble Caña de Sevilla · Nº Reg. 41-1-13963</div>
+    <div>© <span class="anio-actual">2026</span> Asociación de Doble Caña de Sevilla · Nº Reg. 41-1-13963</div>
     <div class="legal">
       <a href="aviso-legal.html">Aviso legal</a>
       <a href="privacidad.html">Política de privacidad</a>
       <a href="cookies.html">Cookies</a>
     </div>
-    <div class="credits">Diseño y desarrollo: <span>A. Álvarez</span></div>
+    <div class="credits">Web diseñada con <span aria-hidden="true">❤️</span><span class="sr-only">cariño</span> por <span class="autor">A. Álvarez</span></div>
   </div>
 </footer>
 
-<script>
-document.getElementById('fb-cargar').addEventListener('click', function () {
-  var caja = document.getElementById('fb-noticias');
-  var f = document.createElement('iframe');
-  f.title = 'Últimas publicaciones de la ADCS en Facebook';
-  f.loading = 'lazy';
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent('https://www.facebook.com/adcsevilla/') + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
-  caja.querySelector('.fb-texto').remove();
-  this.remove();
-  caja.insertBefore(f, caja.querySelector('.fb-alt'));
-});
-</script>
 <script src="assets/js/chatbot.js" defer data-endpoint="https://ahzgxfohznqxrfptliwd.supabase.co/functions/v1/chat"></script>
+<script src="assets/js/sitio.js" defer></script>
 </body>
 </html>

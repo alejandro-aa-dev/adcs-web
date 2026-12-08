@@ -8,7 +8,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 EXCLUIR_RAIZ = {".git", ".github", ".claude", ".gitignore", ".gitattributes", "docs", "privado", "tools", "supabase", "dist",
                 "CONTEXT.md", "README.md", "ACCESIBILIDAD.md", "MEMORY.md",
                 "Memorias", "Fotos y CV"}
-EXCLUIR_PATRON = ("logo asoc*",)          # PDF del logo (original de trabajo)
+EXCLUIR_PATRON = ("logo asoc*",           # PDF del logo (original de trabajo)
+                  "* (1)*",              # copias duplicadas sueltas
+                  "*.md")                 # notas de trabajo e informes
 SALIDA = os.path.join("dist", "adcs-web")
 
 def publicos():
@@ -17,18 +19,22 @@ def publicos():
             continue
         if os.path.isdir(nombre):
             for d, _, fs in os.walk(nombre):
-                for f in fs: yield os.path.join(d, f)
+                for f in fs:
+                    if not glob.fnmatch.fnmatch(f, "* (1)*"): yield os.path.join(d, f)
         else:
             yield nombre
 
 archivos = list(publicos())
 graves, avisos = [], []
+REDIRECCIONES = set()
 html = [f for f in archivos if f.endswith(".html")]
 for f in html:
     s = open(f, encoding="utf-8").read()
     visible = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     if "[PENDIENTE" in visible: graves.append(f"{f}: contiene textos [PENDIENTE]")
-    if re.search(r'name="robots" content="noindex', visible) and f not in ("404.html",) and not f.startswith("socios"):
+    redireccion = 'http-equiv="refresh"' in visible   # página puente hacia una URL nueva (p. ej. v-concurso-2026.html)
+    if redireccion: REDIRECCIONES.add(f)
+    if re.search(r'name="robots" content="noindex', visible) and f not in ("404.html",) and not f.startswith("socios") and not redireccion:
         graves.append(f"{f}: sigue marcada noindex (¿borrador?)")
     if 'href="#"' in visible and not f.startswith("socios"): avisos.append(f"{f}: enlaces '#' sin destino")
     for u in re.findall(r'(?:src|href)="([^"#?:]+?)"', visible):
@@ -40,7 +46,7 @@ for f in html:
 if os.path.exists("sitemap.xml"):
     sm = open("sitemap.xml", encoding="utf-8").read()
     for f in html:
-        if f in ("404.html",) or f.startswith("socios"): continue
+        if f in ("404.html",) or f.startswith("socios") or f in REDIRECCIONES: continue
         if f"/{f}<" not in sm and f != "index.html": avisos.append(f"{f}: no está en sitemap.xml")
 if "# RewriteEngine" in open(".htaccess", encoding="utf-8").read():
     avisos.append(".htaccess: bloque mod_rewrite (HTTPS) aún comentado — descomentar solo con SSL activo")

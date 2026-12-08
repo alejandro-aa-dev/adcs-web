@@ -1,0 +1,55 @@
+{
+  "_instrucciones": "ÚNICO sitio donde se editan las actividades. Se muestran solas en la portada y en proximas-actividades.html. Fechas en formato AAAA-MM-DD; si no hay fecha, null. estado: confirmada | por_confirmar | en_organizacion. Cuando pasa el día de una actividad, la web la mueve sola a «Ya celebradas este curso» y la quita de la portada.",
+
+  "portada_oculta_desde": "2027-09-01",
+
+  "actividades": [
+    {
+      "id": "calentando-la-navidad-2026",
+      "titulo": "Calentando la Navidad",
+      "icono": "🎄",
+      "color": "naranja",
+      "fecha_inicio": "2026-12-03",
+      "fecha_fin": null,
+      "fecha_texto": null,
+      "hora": "de 17:00 a 19:00",
+      "lugar": "CPM «Francisco Guerrero»",
+      "estado": "confirmada",
+      "descripcion": [
+        "Actividad especial para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS."
+      ]
+    },
+    {
+      "id": "gran-convivencia-2027",
+      "titulo": "Gran Convivencia y Concierto",
+      "icono": "🥳",
+      "color": "oboe",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "fecha_texto": "Abril de 2027 (día por confirmar)",
+      "orden": "2027-04",
+      "hora": null,
+      "lugar": null,
+      "estado": "por_confirmar",
+      "descripcion": [
+        "Ensayaremos con los más pequeños y terminaremos con un gran concierto. El almuerzo y la merienda corren por cuenta de la asociación: comeremos todos juntos para coger fuerzas.",
+        "Se celebrará el X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal», con propuestas de todos los niveles y ensemble de doble caña."
+      ]
+    },
+    {
+      "id": "cursos-reparacion-mantenimiento",
+      "titulo": "Cursos de reparación y mantenimiento",
+      "icono": "🛠️",
+      "color": "fagot",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "fecha_texto": null,
+      "hora": null,
+      "lugar": null,
+      "estado": "en_organizacion",
+      "descripcion": [
+        "Aprender a cuidar tu instrumento siempre viene bien para evitar sustos de última hora. Estamos organizando un curso de reparación y mantenimiento para oboe y otro para fagot."
+      ]
+    }
+  ]
+}

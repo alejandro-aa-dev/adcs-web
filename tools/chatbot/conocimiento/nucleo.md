@@ -18,8 +18,8 @@ Encuentros de oboe y fagot, concursos, ciclo de música de cámara «José Anton
 
 ## Próximas actividades del curso 2026/27 — https://adcsevilla.es/proximas-actividades.html
 No existe un «calendario» más completo: solo hay estas actividades, y se irán añadiendo en esa página. No inventar fechas, precios ni inscripciones que no figuren aquí.
-- **Calentando la Navidad** (fecha confirmada): jueves 3 de diciembre, de 17:00 a 19:00, en el CPM «Francisco Guerrero». Actividad para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS.
-- **Gran Convivencia y Concierto** (mes de abril, fecha por confirmar): ensayo con los más pequeños y concierto; el almuerzo y la merienda los ofrece la asociación. Incluye el **X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»**, con propuestas de todos los niveles y ensemble de doble caña.
+- **Calentando la Navidad** (ya celebrada): fue el jueves 3 de diciembre de 2026, de 17:00 a 19:00, en el CPM «Francisco Guerrero». Actividad para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS.
+- **Gran Convivencia y Concierto** (abril de 2027, día por confirmar): ensayo con los más pequeños y concierto; el almuerzo y la merienda los ofrece la asociación. Incluye el **X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»**, con propuestas de todos los niveles y ensemble de doble caña.
 - **Cursos de reparación y mantenimiento** de oboe y de fagot (fecha por confirmar): se están organizando; un curso para cada instrumento.
 - Los socios y socias reciben la información por correo antes que nadie; después se publica en la web y en redes.
 
@@ -33,8 +33,8 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - Datos de pago (públicos en la web): titular Asociación de Doble Caña de Sevilla; Caja Rural; IBAN ES09 3187 0101 0851 5831 1919; BIC BCOEESMM187; concepto «CUOTA ADCS 2026-27 — Primer apellido, segundo apellido, nombre» (en la oferta familiar, ese formato para cada persona, poniendo primero a las mayores de edad).
 - El asistente NO confirma pagos ni la condición de socio/a: eso lo hace la asociación por correo.
 
-## V Concurso de Oboe y Fagot (ADCS) — https://adcsevilla.es/v-concurso-2026.html
-- Estado: **APLAZADO**; no hay nueva fecha. No inventar fechas ni bases.
+## V Concurso de Oboe y Fagot (ADCS) — https://adcsevilla.es/v-concurso-2027.html
+- Estado: **APLAZADO** en 2025; se celebrará en **2027**, mes sin decidir. No inventar fechas ni bases.
 - Cuando haya fecha: primero se avisa por email a los socios y socias, después se actualiza la web (bases, categorías, premios, inscripción) y se anuncia en redes.
 - Ediciones anteriores: I (nov. 2014), II (nov. 2016), III (abril de 2022, dato por confirmar por la Junta) y IV (mayo de 2024). Las bases de cada edición son de esa edición, no valen para otra.
 
