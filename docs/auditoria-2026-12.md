@@ -22,7 +22,7 @@ Copia de seguridad previa: `ADCS\copia-ADCS-Web-2026-12-06-antes-auditoria.zip`.
 | 24 | `asociaciones.html` | Las letras A, E, I llevan `aria-hidden`. |
 | 25 / D9 | `socios/index.html` | «La abriremos próximamente.» |
 | 32 | todas | «Inicio» apunta a `./` en vez de `index.html`. El canonical ya existía. http→https y www→sin www ya redirigen. |
-| 33 | `sitemap.xml` | La URL del concurso es la de 2027. Todas las `lastmod` tienen fecha 2026-12-06, porque todas las páginas han cambiado. **Si publicas otro día, cambia esa fecha.** |
+| 33 | `sitemap.xml` | La URL del concurso es la de 2027. Todas las `lastmod` tienen fecha 2026-12-08 (día de publicación). |
 | 35 | `proximas-actividades.html` | La descripción ya no nombra actividades concretas, porque caducaba. Los títulos y descripciones son únicos en todas las páginas. |
 | — | `tools/empaquetar.py` | Ya no empaqueta las copias «(1)» ni los `.md` (incluido este informe). La página puente del concurso no cuenta como error. |
 | — | `tools/chatbot/conocimiento/` | Concurso 2027, Navidad ya celebrada, Gran Convivencia en abril de 2027. **Falta sincronizar** (`tools/chatbot/sincronizar.py`): el bot en línea sigue con los datos viejos. |
