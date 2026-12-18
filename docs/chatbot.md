@@ -89,3 +89,9 @@ Cuota y cómo hacerse socio · «¿cuándo es el V Concurso?» (debe decir aplaz
 ## Carpeta de conocimiento y sincronización (dic-2026)
 - Notas `.md` (cabecera `titulo`, `url`, `caduca`) en una carpeta **fuera del repo** (`Projects\ADCS\Carpeta de conocimiento` ⇄ Drive `06 Comunicación y difusión\Asistente IA`). Se cargan con `sincronizar.py --conocimiento <carpeta>` como `origen='manual'`; en cada ejecución se borran y recargan, así que quitar un archivo o pasar su caducidad = olvido real. Pasan el escáner de datos personales.
 - Procedimiento completo y confirmación previa: skill `sincronizar-asistente-adcs`.
+
+
+## Cambios 18-dic-2026
+- V Concurso: aplazado de 2026 a 2028 (URL `v-concurso-2028.html`; 2026 y 2027 son páginas puente). Núcleo y FAQ actualizados.
+- Núcleo: de los cursos de mantenimiento solo se da el mes (enero oboe, febrero fagot) hasta que se publiquen las fechas en redes/web.
+- Carpeta de conocimiento: subcarpetas `Para subir` (entrada de Ale; Claude convierte a MD) y `_procesados` (originales). Subida a Supabase pendiente de confirmación de Ale tras esta fecha.
