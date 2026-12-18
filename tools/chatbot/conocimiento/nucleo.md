@@ -20,7 +20,7 @@ Encuentros de oboe y fagot, concursos, ciclo de música de cámara «José Anton
 No existe un «calendario» más completo: solo hay estas actividades, y se irán añadiendo en esa página. No inventar fechas, precios ni inscripciones que no figuren aquí.
 - **Calentando la Navidad** (ya celebrada): fue el jueves 3 de diciembre de 2026, de 17:00 a 19:00, en el CPM «Francisco Guerrero». Actividad para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS.
 - **Gran Convivencia y Concierto** (abril de 2027, día por confirmar): ensayo con los más pequeños y concierto; el almuerzo y la merienda los ofrece la asociación. Incluye el **X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»**, con propuestas de todos los niveles y ensemble de doble caña.
-- **Cursos de reparación y mantenimiento** de oboe y de fagot (fecha por confirmar): se están organizando; un curso para cada instrumento.
+- **Talleres de mantenimiento** de oboe (viernes 15 de enero de 2027) y de fagot (viernes 12 de febrero de 2027): uno para cada instrumento. La inscripción se abrirá con un formulario para socios; hora y lugar no confirmados en este documento.
 - Los socios y socias reciben la información por correo antes que nadie; después se publica en la web y en redes.
 
 ## Hazte socio/a (curso 2026/27) — https://adcsevilla.es/hazte-socio.html

@@ -3,6 +3,9 @@
 
 Modos:
   --web      páginas públicas de la web + núcleo + FAQ (información pública; se puede repetir cada vez que se publique algo)
+  --conocimiento CARPETA   notas .md de la carpeta de conocimiento (Drive: 06 Comunicación y difusión\\Asistente IA).
+             Olvido real: en cada ejecución se borra todo lo 'manual' y se recarga desde la carpeta; si quitas un
+             archivo o pasa su fecha de caducidad, el asistente deja de saberlo. Pasa el escáner de datos personales.
   --drive    documentos del archivo (Drive) SOLO si están en aprobados.json y pasan el escáner de datos personales
 
 Variables de entorno (o archivo  <corpus>/.env  fuera del repo):
@@ -88,18 +91,53 @@ def cargar_env(corpus):
                 os.environ.setdefault(k, v)
 
 
+def leer_conocimiento(carpeta):
+    """Lee los .md de la carpeta (cabecera: titulo, url, caduca). Devuelve (notas, problemas)."""
+    sys.path.insert(0, AQUI)
+    from escanear_pii import REGLAS, PUBLICO
+    notas, problemas, hoy = [], [], datetime.date.today().isoformat()
+    for dirpath, _, fich in os.walk(carpeta):
+        for f in sorted(fich):
+            if not f.lower().endswith(".md") or f.startswith(("_", "LÉEME", "LEEME")):
+                continue
+            ruta = os.path.join(dirpath, f)
+            t = open(ruta, encoding="utf-8-sig").read()
+            cab, cuerpo = {}, t
+            m = re.match(r"---\s*\n(.*?)\n---\s*\n(.*)", t, re.S)
+            if m:
+                for l in m.group(1).splitlines():
+                    if ":" in l:
+                        k, v = l.split(":", 1)
+                        cab[k.strip().lower()] = v.strip()
+                cuerpo = m.group(2)
+            if cab.get("caduca") and cab["caduca"] < hoy:
+                print(f"  caducada, no se carga: {f} ({cab['caduca']})")
+                continue
+            if not cuerpo.strip():
+                continue
+            for nombre, rx in REGLAS:
+                for mm in rx.finditer(t):
+                    if nombre == "Correo" and mm.group(0).lower() in PUBLICO:
+                        continue
+                    problemas.append(f"{f}: posible dato personal ({nombre}): …{t[max(0, mm.start()-20):mm.end()+20]}…".replace("\n", " "))
+            titulo = cab.get("titulo") or (re.search(r"^#\s+(.+)", cuerpo, re.M) or [None, os.path.splitext(f)[0]])[1].strip()
+            notas.append({"titulo": titulo, "url": cab.get("url") or None, "archivo": f, "texto": f"{titulo}\n\n{cuerpo.strip()}"})
+    return notas, problemas
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", required=True)
     ap.add_argument("--web", action="store_true")
     ap.add_argument("--drive", action="store_true")
+    ap.add_argument("--conocimiento", metavar="CARPETA")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     corpus = os.path.abspath(a.corpus)
     if corpus.startswith(REPO):
         sys.exit("ERROR: el corpus no puede estar dentro del repositorio.")
-    if not (a.web or a.drive):
-        sys.exit("Indica --web y/o --drive")
+    if not (a.web or a.drive or a.conocimiento):
+        sys.exit("Indica --web, --drive y/o --conocimiento CARPETA")
     cargar_env(corpus)
     api = Api(a.dry_run)
     stats = {"docs": 0, "chunks": 0}
@@ -123,6 +161,19 @@ def main():
         nucleo = open(f"{AQUI}/conocimiento/nucleo.md", encoding="utf-8").read()
         api.llamar("PATCH", "bot_settings?id=eq.1", {"nucleo": nucleo}, {"Prefer": "return=minimal"})
         print(f"núcleo: {len(nucleo)} caracteres (~{len(nucleo)//4} tokens)")
+
+    if a.conocimiento:
+        carpeta = os.path.abspath(a.conocimiento)
+        if carpeta.startswith(REPO):
+            sys.exit("ERROR: la carpeta de conocimiento no puede estar dentro del repositorio (es público).")
+        notas, problemas = leer_conocimiento(carpeta)
+        if problemas:
+            sys.exit("No se sube nada:\n  " + "\n  ".join(problemas))
+        api.llamar("DELETE", "kb_documents?origen=eq.manual")
+        for n in notas:
+            subir_doc(api, {"origen": "manual", "titulo": n["titulo"], "tipo": "nota", "vigencia": "vigente",
+                            "url": n["url"], "ref_interna": n["archivo"]}, n["texto"], stats)
+        print(f"conocimiento manual: {len(notas)} notas cargadas")
 
     if a.drive:
         apro = f"{corpus}/aprobados.json"

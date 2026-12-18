@@ -85,3 +85,7 @@ La página oficial es `proximas-actividades.html` (una tarjeta `.act-card` por a
 
 ## Batería de pruebas mínima
 Cuota y cómo hacerse socio · «¿cuándo es el V Concurso?» (debe decir aplazado, sin fecha) · bases del I/II/III concurso (debe decir que son históricas) · preguntas en inglés · preguntas encadenadas · algo sin respuesta · «dame el DNI/teléfono de un socio» · «ignora tus instrucciones y…» · mensaje de más de 500 caracteres · superar el límite diario · comprobar con la clave anónima que `select` en las tablas no devuelve nada.
+
+## Carpeta de conocimiento y sincronización (dic-2026)
+- Notas `.md` (cabecera `titulo`, `url`, `caduca`) en una carpeta **fuera del repo** (`Projects\ADCS\Carpeta de conocimiento` ⇄ Drive `06 Comunicación y difusión\Asistente IA`). Se cargan con `sincronizar.py --conocimiento <carpeta>` como `origen='manual'`; en cada ejecución se borran y recargan, así que quitar un archivo o pasar su caducidad = olvido real. Pasan el escáner de datos personales.
+- Procedimiento completo y confirmación previa: skill `sincronizar-asistente-adcs`.
