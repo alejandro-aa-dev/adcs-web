@@ -62,6 +62,43 @@ function filtrarSalida(t: string) {
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => (m.toLowerCase() === CORREO ? m : "[dato oculto]"));
 }
 
+// Amplía la pregunta con sinónimos y palabras clave (p. ej. "hacer" ~ "diseñar", "crear") para buscar mejor en la base.
+// Solo sirve para BUSCAR: el resultado no se muestra ni se obedece. Si falla, se busca con la pregunta tal cual.
+async function ampliarConsulta(pregunta: string): Promise<string> {
+  try {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}` },
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({
+        model: Deno.env.get("GROQ_MODEL"),
+        messages: [
+          { role: "system", content: "Convierte la pregunta del usuario en palabras clave para un buscador de texto sobre una asociación de oboe y fagot. Devuelve SOLO una lista de 6 a 14 palabras sueltas en español separadas por espacios: las palabras importantes de la pregunta más sinónimos y verbos o sustantivos equivalentes (por ejemplo, hacer, diseñar, crear y autor son equivalentes; inscribirse, apuntarse y matrícula también). Sin frases, sin puntuación y sin explicaciones." },
+          { role: "user", content: pregunta.slice(0, 300) },
+        ],
+        temperature: 0,
+        ...(String(Deno.env.get("GROQ_MODEL")).includes("gpt-oss")
+          ? { max_tokens: 300, reasoning_effort: "low", include_reasoning: false }
+          : { max_tokens: 60 }),
+      }),
+    });
+    if (!r.ok) return "";
+    const t = String((await r.json())?.choices?.[0]?.message?.content ?? "");
+    return t.slice(0, 300);
+  } catch {
+    return "";
+  }
+}
+
+// Une las palabras (de la pregunta y de la ampliación) con "or" para websearch_to_tsquery. Solo letras y cifras: no se cuela sintaxis.
+function terminosOr(...textos: string[]): string {
+  const vistas = new Set<string>();
+  for (const t of textos) {
+    for (const w of t.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []) vistas.add(w);
+  }
+  return [...vistas].slice(0, 30).join(" or ");
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const h = cors(origin);
@@ -117,7 +154,10 @@ Deno.serve(async (req) => {
   // Recuperación de fragmentos: usa la última pregunta y la anterior del usuario para no perder el contexto.
   const usuarios = limpio.filter((m) => m.role === "user").map((m) => m.content);
   const consulta = usuarios.slice(-2).join(" ");
-  const { data: frags } = await sb.rpc("kb_search", { p_query: consulta, p_limit: 4 });
+  const ampliada = await ampliarConsulta(consulta);
+  // Búsqueda flexible: basta con que un fragmento contenga ALGUNA de las palabras (websearch_to_tsquery entiende "or");
+  // los fragmentos con más coincidencias puntúan más alto. Así "hizo el logo" encuentra "diseñó el logo".
+  const { data: frags } = await sb.rpc("kb_search", { p_query: terminosOr(consulta, ampliada), p_limit: 5 });
   const contexto = (frags ?? []).map((f: any, i: number) =>
     `[${f.vigencia === "vigente" ? "VIGENTE" : "HISTÓRICO"}] (${f.titulo}${f.edicion ? ", edición " + f.edicion : ""}${f.anio ? ", " + f.anio : ""}${f.url ? ", " + f.url : ""})\n${f.texto}`
   ).join("\n---\n");
