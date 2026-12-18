@@ -48,6 +48,8 @@ Copia de seguridad previa: `ADCS\copia-ADCS-Web-2026-12-06-antes-auditoria.zip`.
 
 ## 4. Pendiente técnico (P5)
 
+- **Mudanza a Hostalia (PENDIENTE, a decidir por Ale).** El dominio usa los DNS de Hostalia (`ns10/11/12.servicio-online.net`) y el hosting está contratado allí, pero la web se sirve desde GitHub Pages (los registros A apuntan a `185.199.108–111.153`). Al mudarla: (1) subir los archivos al hosting, con el `.htaccess` ya preparado; (2) cambiar los registros A del DNS a la IP del hosting; (3) actualizar `privacidad.html` (apartado 4) y `cookies.html` (apartado 3) quitando GitHub y poniendo Hostalia; (4) añadir HSTS cuando el SSL esté activo. Hasta entonces, la publicación es `git push` a `main`.
+
 - **Cabeceras de seguridad.** Ahora mismo la web no envía ninguna (`Server: GitHub.com`), y GitHub Pages no permite configurarlas. El `.htaccess` ya trae `nosniff`, `Referrer-Policy` y `X-Frame-Options` para Hostalia. Cuando el SSL esté activo allí, conviene añadir HSTS y, más adelante, CSP. La CSP obliga antes a sacar el `onclick` del botón ☰ a un archivo .js.
 - **Lighthouse, axe, vnu, enlaces y pruebas a 360 px.** No pude arrancar un servidor local: el permiso fue denegado en esta sesión. Para hacerlo tú:
   1. Abre PowerShell en la carpeta `ADCS Web`.
