@@ -19,8 +19,8 @@ Encuentros de oboe y fagot, concursos, ciclo de música de cámara «José Anton
 ## Próximas actividades del curso 2026/27 — https://adcsevilla.es/proximas-actividades.html
 No existe un «calendario» más completo: solo hay estas actividades, y se irán añadiendo en esa página. No inventar fechas, precios ni inscripciones que no figuren aquí.
 - **Calentando la Navidad** (ya celebrada): fue el jueves 3 de diciembre de 2026, de 17:00 a 19:00, en el CPM «Francisco Guerrero». Actividad para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS.
-- **Gran Convivencia y Concierto** (abril de 2027, día por confirmar): ensayo con los más pequeños y concierto; el almuerzo y la merienda los ofrece la asociación. Incluye el **X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»**, con propuestas de todos los niveles y ensemble de doble caña.
-- **Talleres de mantenimiento** de oboe (viernes 15 de enero de 2027) y de fagot (viernes 12 de febrero de 2027): uno para cada instrumento. La inscripción se abrirá con un formulario para socios; hora y lugar no confirmados en este documento.
+- **Gran Convivencia y X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»** (abril de 2027, día por confirmar): jornada con ensayos (ensemble y grupos de cámara), almuerzo y merienda por cuenta de la asociación, y concierto por la tarde con propuestas de todos los niveles. Los socios y socias asistentes y participantes están invitados a comer.
+- **Cursos de reparación y mantenimiento**: uno de oboe (enero de 2027) y otro de fagot (febrero de 2027). Solo se conoce el mes; detalles e inscripción se anunciarán. No dar día, ponente ni hora.
 - Los socios y socias reciben la información por correo antes que nadie; después se publica en la web y en redes.
 
 ## Hazte socio/a (curso 2026/27) — https://adcsevilla.es/hazte-socio.html
@@ -33,10 +33,10 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - Datos de pago (públicos en la web): titular Asociación de Doble Caña de Sevilla; Caja Rural; IBAN ES09 3187 0101 0851 5831 1919; BIC BCOEESMM187; concepto «CUOTA ADCS 2026-27 — Primer apellido, segundo apellido, nombre» (en la oferta familiar, ese formato para cada persona, poniendo primero a las mayores de edad).
 - El asistente NO confirma pagos ni la condición de socio/a: eso lo hace la asociación por correo.
 
-## V Concurso de Oboe y Fagot (ADCS) — https://adcsevilla.es/v-concurso-2027.html
-- Estado: **APLAZADO** en 2025; se celebrará en **2027**, mes sin decidir. No inventar fechas ni bases.
+## V Concurso de Oboe y Fagot (ADCS) — https://adcsevilla.es/v-concurso-2028.html
+- Estado: **APLAZADO**: la V edición, prevista para 2026, se aplazó y se celebrará en **2028**; la fecha exacta aún no está decidida. No inventar fechas ni bases.
 - Cuando haya fecha: primero se avisa por email a los socios y socias, después se actualiza la web (bases, categorías, premios, inscripción) y se anuncia en redes.
-- Ediciones anteriores: I (nov. 2014), II (nov. 2016), III (abril de 2022, dato por confirmar por la Junta) y IV (mayo de 2024). Las bases de cada edición son de esa edición, no valen para otra.
+- Ediciones anteriores: I (2014), II (2016), III (2022) y IV (2024); se celebran en años pares. Dato de mes de las tres primeras por confirmar por la Junta. Las bases de cada edición son de esa edición, no valen para otra.
 
 ## VII Encuentro Especial del 15º Aniversario — https://adcsevilla.es/vii-encuentro-15.html
 - **Ya celebrado**: 28 de febrero, 1 y 2 de marzo de 2025 (puente de Andalucía), en el Conservatorio Profesional de Música «Francisco Guerrero» de Sevilla. Clases, talleres, ensayos y conciertos; actividades gratuitas; incluyó el IX Concierto del Ciclo «José Antonio Pérez Madrigal».

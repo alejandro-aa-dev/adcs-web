@@ -40,9 +40,10 @@ AddType font/woff2 .woff2
 </IfModule>
 
 # ---- Páginas que han cambiado de dirección (redirección permanente 301) ----
-# El V Concurso pasó de 2026 a 2027 (aplazado en 2025). Los enlaces antiguos siguen funcionando.
+# El V Concurso pasó de 2026 a 2028 (aplazado en 2026). Los enlaces antiguos siguen funcionando.
 <IfModule mod_alias.c>
-  Redirect 301 /v-concurso-2026.html /v-concurso-2027.html
+  Redirect 301 /v-concurso-2026.html /v-concurso-2028.html
+  Redirect 301 /v-concurso-2027.html /v-concurso-2028.html
 </IfModule>
 
 # ---- Forzar HTTPS y dominio sin www ----

@@ -1,8 +1,6 @@
 {
   "_instrucciones": "ÚNICO sitio donde se editan las actividades. Se muestran solas en la portada y en proximas-actividades.html. Fechas en formato AAAA-MM-DD; si no hay fecha, null. estado: confirmada | por_confirmar | en_organizacion. Cuando pasa el día de una actividad, la web la mueve sola a «Ya celebradas este curso» y la quita de la portada.",
-
   "portada_oculta_desde": "2027-09-01",
-
   "actividades": [
     {
       "id": "calentando-la-navidad-2026",
@@ -20,10 +18,42 @@
       ]
     },
     {
-      "id": "gran-convivencia-2027",
-      "titulo": "Gran Convivencia y Concierto",
-      "icono": "🥳",
+      "id": "curso-mantenimiento-oboe-2027",
+      "titulo": "Curso de reparación y mantenimiento de oboe",
+      "icono": "🛠️",
       "color": "oboe",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "fecha_texto": "Enero de 2027",
+      "orden": "2027-01",
+      "hora": null,
+      "lugar": null,
+      "estado": "por_confirmar",
+      "descripcion": [
+        "Aprender a cuidar tu instrumento siempre viene bien para evitar sustos de última hora. Este curso está dedicado al oboe; los detalles y la inscripción se anunciarán próximamente."
+      ]
+    },
+    {
+      "id": "curso-mantenimiento-fagot-2027",
+      "titulo": "Curso de reparación y mantenimiento de fagot",
+      "icono": "🛠️",
+      "color": "fagot",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "fecha_texto": "Febrero de 2027",
+      "orden": "2027-02",
+      "hora": null,
+      "lugar": null,
+      "estado": "por_confirmar",
+      "descripcion": [
+        "Un curso para aprender a cuidar y mantener tu fagot. Los detalles y la inscripción se anunciarán próximamente."
+      ]
+    },
+    {
+      "id": "gran-convivencia-2027",
+      "titulo": "Gran Convivencia y X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»",
+      "icono": "🥳",
+      "color": "naranja",
       "fecha_inicio": null,
       "fecha_fin": null,
       "fecha_texto": "Abril de 2027 (día por confirmar)",
@@ -32,23 +62,8 @@
       "lugar": null,
       "estado": "por_confirmar",
       "descripcion": [
-        "Ensayaremos con los más pequeños y terminaremos con un gran concierto. El almuerzo y la merienda corren por cuenta de la asociación: comeremos todos juntos para coger fuerzas.",
-        "Se celebrará el X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal», con propuestas de todos los niveles y ensemble de doble caña."
-      ]
-    },
-    {
-      "id": "cursos-reparacion-mantenimiento",
-      "titulo": "Cursos de reparación y mantenimiento",
-      "icono": "🛠️",
-      "color": "fagot",
-      "fecha_inicio": null,
-      "fecha_fin": null,
-      "fecha_texto": null,
-      "hora": null,
-      "lugar": null,
-      "estado": "en_organizacion",
-      "descripcion": [
-        "Aprender a cuidar tu instrumento siempre viene bien para evitar sustos de última hora. Estamos organizando un curso de reparación y mantenimiento para oboe y otro para fagot."
+        "Pasaremos una jornada todos juntos: el almuerzo y la merienda corren por cuenta de la asociación, así que comeremos juntos para coger fuerzas.",
+        "Ensayaremos el gran ensemble o pequeña banda de oboes y fagotes, y los grupos de cámara podrán ensayar ese día. Por la tarde se celebrará el X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal», con propuestas de todos los niveles y ensemble de doble caña. Para celebrar este décimo concierto, invitamos a comer a los socios y socias asistentes y participantes."
       ]
     }
   ]
