@@ -454,6 +454,16 @@ El plan es proteger `/socios/*` con **Cloudflare Access**, autenticación indivi
 
 **Recomendación una vez activo Cloudflare Access:** revisar la lista de accesos al inicio de cada curso académico (11 de septiembre), cuando se renuevan las cuotas.
 
+### Propuesta más sencilla (25-dic-2026, en borrador, sin publicar)
+
+En vez de proteger la página, se protegen **las carpetas de Drive**: la página solo lleva botones y quien no tenga permiso en Drive no entra, aunque conozca el enlace. No hace falta cambiar el DNS ni Cloudflare mientras la página no contenga nada privado.
+
+- Borrador en `privado/socios/index.html`; las actividades y sus enlaces se editan en `privado/socios/carpetas.js`.
+- `privado/socios/prueba-incrustar.html`: prueba interna de incrustar una carpeta restringida. No se publica.
+- Al publicar en `/socios/`: copiar `index.html` y `carpetas.js`, y cambiar las rutas `../../` por `../`.
+- Hecho: grupo del curso y carpeta de Drive, enlazada en el borrador. Sin iniciar sesión no se entra.
+- Pendiente: probar alta y baja con un socio, decidir si se incrusta y publicar.
+
 ### Cómo añadir una actividad nueva a `socios/actividades.html`
 
 No hace falta tocar el CSS. Copia el bloque HTML del tipo de actividad que corresponda dentro de la sección (`<div class="actividad-group" id="...">`) que ya existe:

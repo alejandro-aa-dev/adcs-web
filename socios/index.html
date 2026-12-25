@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Área de socios — ADCS Sevilla</title>
-<meta name="description" content="Área de socias y socios de la ADCS: próximamente."/>
+<meta name="description" content="Fotos y vídeos de las actividades de la ADCS para socias y socios."/>
 <link rel="canonical" href="https://adcsevilla.es/socios/"/>
 <meta name="robots" content="noindex, nofollow"/>
 
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="ADCS Sevilla"/>
 <meta property="og:locale" content="es_ES"/>
 <meta property="og:title" content="Área de socios — ADCS Sevilla"/>
-<meta property="og:description" content="Área de socias y socios de la ADCS: próximamente."/>
+<meta property="og:description" content="Fotos y vídeos de las actividades de la ADCS para socias y socios."/>
 <meta property="og:url" content="https://adcsevilla.es/socios/"/>
 <meta property="og:image" content="https://adcsevilla.es/assets/img/og-adcs.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Logotipo de la Asociación de Doble Caña de Sevilla"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Área de socios — ADCS Sevilla"/>
-<meta name="twitter:description" content="Área de socias y socios de la ADCS: próximamente."/>
+<meta name="twitter:description" content="Fotos y vídeos de las actividades de la ADCS para socias y socios."/>
 <meta name="twitter:image" content="https://adcsevilla.es/assets/img/og-adcs.png"/>
 
 <!-- Iconos -->
@@ -36,6 +36,35 @@
 <link rel="preload" href="../assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="../assets/css/fonts.css"/>
 <link rel="stylesheet" href="../assets/css/styles.css"/>
+<style>
+.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.75rem;padding:0}
+.pasos li{counter-increment:p;background:#fff;border:1.5px solid var(--borde);border-radius:1rem;padding:1.4rem 1.5rem;font-size:.92rem;line-height:1.6;color:var(--gris)}
+.pasos li::before{content:counter(p);display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--naranja-dark);margin-bottom:.3rem}
+.pasos strong{color:var(--texto)}
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-top:2rem}
+.act{background:#fff;border:1.5px solid var(--borde);border-radius:1.2rem;overflow:hidden;display:flex;flex-direction:column}
+.act img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.act .cuerpo{padding:1.5rem 1.6rem 1.75rem;display:flex;flex-direction:column;flex:1}
+.act .fecha{font-size:.85rem;font-weight:600;color:var(--naranja-dark)}
+.act h3{font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1.3;margin:.35rem 0 .5rem;color:var(--texto)}
+.act p{font-size:.92rem;line-height:1.6;color:var(--gris);margin-bottom:1.35rem}
+.act .botones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.act .botones a{font-size:.9rem;font-weight:600;padding:.7rem 1.35rem;border-radius:999px;background:var(--naranja);color:var(--texto)}
+.act .botones a:hover{background:var(--naranja-medio)}
+.act .botones span{font-size:.85rem;color:var(--gris)}
+.act:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+.act:first-child .cuerpo{justify-content:center;padding:2.5rem}
+.act:first-child h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.act:first-child p{font-size:1rem}
+.act:first-child .botones{margin-top:0}
+@media(max-width:900px){.act-grid{grid-template-columns:repeat(2,1fr)}.act:first-child{display:flex}.act:first-child .cuerpo{padding:1.75rem}}
+@media(max-width:600px){.act-grid{grid-template-columns:1fr}}
+.ayuda{max-width:760px;margin:1.5rem auto 0}
+.ayuda details{border-bottom:1px solid var(--borde);padding:1rem 0}
+.ayuda summary{cursor:pointer;font-weight:600;color:var(--texto)}
+.ayuda p{color:var(--gris);line-height:1.7;font-size:.95rem;margin-top:.6rem}
+.ayuda a{text-decoration:underline}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -70,22 +99,55 @@
 
 <main id="contenido" tabindex="-1">
 
-  <!-- PRÓXIMAMENTE -->
   <div class="page-header">
     <div class="page-header-inner">
-      <div class="section-tag tag-fagot">Próximamente</div>
+      <div class="section-tag tag-fagot">Solo para socias y socios</div>
       <h1 class="page-title">Área de <span class="accent">socias y socios</span></h1>
-      <p class="page-sub">Estamos preparando este espacio para las personas socias de la ADCS. Todavía está en construcción y no está disponible.</p>
+      <p class="page-sub">Fotos y vídeos de las actividades de la ADCS. Las carpetas están en Google Drive y solo se abren con la cuenta de Google de quien tiene la cuota del curso al día.</p>
     </div>
   </div>
 
-  <section style="padding-top:0">
-    <div class="container" style="max-width:760px;text-align:center">
-      <div class="aviso-ejemplo" style="justify-content:center">
-        <span aria-hidden="true">🚧</span>
-        <span><strong>En construcción.</strong> La abriremos próximamente. Mientras tanto, puedes escribirnos a <a href="mailto:oboeyfagotsevilla@gmail.com" style="text-decoration:underline">oboeyfagotsevilla@gmail.com</a>.</span>
+  <section style="padding-top:1rem">
+    <div class="container">
+      <h2 class="section-title">Fotos y vídeos</h2>
+      <div class="act-grid" id="actividades" data-fotos="../assets/img/fotos/"></div>
+      <p style="text-align:center;margin-top:2.5rem"><a class="btn-outline" href="https://drive.google.com/drive/folders/1mXzrKovJ6pFnGJUbVUaaa73fmtiAxtV7" target="_blank" rel="noopener noreferrer">Ver todas las carpetas</a></p>
+      <noscript><p>Para ver la lista de actividades, activa JavaScript en el navegador.</p></noscript>
+    </div>
+  </section>
+
+  <section style="background:var(--fagot-light)">
+    <div class="container">
+      <h2 class="section-title">Cómo entrar</h2>
+      <ol class="pasos">
+        <li><strong>Elige la actividad</strong> y pulsa «Ver fotos» o «Ver vídeos».</li>
+        <li><strong>Entra con tu cuenta de Google</strong>, la del correo que diste al inscribirte. Si ya la tienes abierta, no te pedirá nada.</li>
+        <li><strong>Se abre la carpeta.</strong> Si Google dice que necesitas permiso, mira la ayuda al final de la página.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title" style="text-align:center">Ayuda</h2>
+      <div class="ayuda">
+        <details>
+          <summary>Google me dice que necesito permiso</summary>
+          <p>Casi siempre es porque el navegador ha entrado con otra cuenta. Pulsa tu foto, arriba a la derecha, y cambia a la cuenta con la que te inscribiste. Si sigue igual, escríbenos a <a href="mailto:oboeyfagotsevilla@gmail.com">oboeyfagotsevilla@gmail.com</a>.</p>
+        </details>
+        <details>
+          <summary>Mi correo no es de Gmail</summary>
+          <p>Puedes <a href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">crear una cuenta de Google</a> con el correo que ya usas, o decirnos qué cuenta de Google quieres que demos de alta.</p>
+        </details>
+        <details>
+          <summary>¿Puedo descargar una foto o un vídeo?</summary>
+          <p>La descarga está desactivada. Si quieres alguna foto o vídeo, pídenoslo en <a href="mailto:oboeyfagotsevilla@gmail.com">oboeyfagotsevilla@gmail.com</a> y dinos la actividad y el nombre del archivo.</p>
+        </details>
+        <details>
+          <summary>¿Puedo compartir las fotos y los vídeos?</summary>
+          <p>No. Aparecen menores de edad y son solo para uso personal de las socias y los socios. Si quieres que retiremos una imagen, escríbenos.</p>
+        </details>
       </div>
-      <p style="margin-top:2rem"><a class="btn-primary" href="../">Volver al inicio</a></p>
     </div>
   </section>
 
@@ -138,6 +200,7 @@
   </div>
 </footer>
 
+<script src="carpetas.js"></script>
 <script src="../assets/js/sitio.js" defer></script>
 </body>
 </html>
