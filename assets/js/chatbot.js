@@ -11,6 +11,7 @@
 
   var MAX = 500, TIMEOUT_MS = 30000, CLAVE = 'adcs-chat-v1';
   var base = script.src.replace(/js\/chatbot\.js(\?.*)?$/, '');
+  var PRIVACIDAD = base.replace(/assets\/$/, '') + 'privacidad.html#asistente'; // válido también en subcarpetas (socios/)
   var css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = base + 'css/chatbot.css';
   document.head.appendChild(css);
@@ -83,7 +84,7 @@
     '<textarea id="adcs-chat-in" rows="1" maxlength="' + MAX + '" placeholder="Escribe tu pregunta…"></textarea>' +
     '<button type="submit" class="adcs-chat-send" aria-label="Enviar">➤</button></form>' +
     '<p class="adcs-chat-pie">Asistente automático con IA: puede equivocarse. No escribas datos personales. ' +
-    '<a href="privacidad.html#asistente">Privacidad</a></p>';
+    '<a href="' + PRIVACIDAD + '">Privacidad</a></p>';
 
   var log = panel.querySelector('.adcs-chat-log'), aviso = panel.querySelector('.adcs-chat-aviso'),
       sug = panel.querySelector('.adcs-chat-sug'), form = panel.querySelector('form'),
@@ -116,7 +117,7 @@
       '<p><strong>Antes de empezar</strong></p>' +
       '<p>Estás hablando con un <strong>asistente automático (inteligencia artificial)</strong>, no con una persona. ' +
       'Tus mensajes se enviarán a nuestros proveedores (Supabase, en la UE, y Groq, en EE. UU.) únicamente para generar la respuesta. ' +
-      'No escribas datos personales (DNI, teléfono, datos bancarios…). Más información en la <a href="privacidad.html#asistente">política de privacidad</a>.</p>';
+      'No escribas datos personales (DNI, teléfono, datos bancarios…). Más información en la <a href="' + PRIVACIDAD + '">política de privacidad</a>.</p>';
     var ok = el('button', 'adcs-chat-ok', { type: 'button' });
     ok.textContent = 'Entendido, empezar';
     ok.addEventListener('click', function () { estado.aceptado = true; guardar(); iniciar(); entrada.focus(); });

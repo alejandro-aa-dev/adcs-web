@@ -21,7 +21,19 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - **Calentando la Navidad** (ya celebrada): fue el jueves 3 de diciembre de 2026, de 17:00 a 19:00, en el CPM «Francisco Guerrero». Actividad para tocar villancicos y temas navideños, organizada por el profesorado del CPM «Francisco Guerrero» en colaboración con la ADCS.
 - **Gran Convivencia y X Concierto del Ciclo de Música de Cámara «José Antonio Pérez Madrigal»** (abril de 2027, día por confirmar): jornada con ensayos (ensemble y grupos de cámara), almuerzo y merienda por cuenta de la asociación, y concierto por la tarde con propuestas de todos los niveles. Los socios y socias asistentes y participantes están invitados a comer.
 - **Cursos de reparación y mantenimiento**: uno de oboe (enero de 2027) y otro de fagot (febrero de 2027). Solo se conoce el mes; detalles e inscripción se anunciarán. No dar día, ponente ni hora.
-- Los socios y socias reciben la información por correo antes que nadie; después se publica en la web y en redes.
+
+## Cómo enterarse de las actividades
+- Los socios y socias al corriente de pago reciben la información por correo 48 horas antes que el resto, para que puedan inscribirse primero.
+- Después se anuncia al público general en la web (https://adcsevilla.es/proximas-actividades.html) y en las redes de la asociación.
+- Quien quiera enterarse antes puede hacerse socio/a: https://adcsevilla.es/hazte-socio.html
+- No hay newsletter, boletín, lista de notificaciones ni lista de espera, y no se avisa a título individual a quien lo pida por correo o por este chat.
+
+## Área de socios/as — https://adcsevilla.es/socios/
+- Fotos y vídeos de las actividades de la ADCS, solo para socios y socias al corriente de pago. Están en carpetas de Google Drive.
+- Cómo entrar: 1) pulsar «Ver fotos» o «Ver vídeos» en la actividad; 2) entrar con la cuenta de Google que la persona dio a la asociación; 3) se abre la carpeta.
+- Si Google dice que hace falta permiso, casi siempre es porque el navegador ha entrado con otra cuenta: hay que cambiar a la que se dio. Si sigue igual, escribir a oboeyfagotsevilla@gmail.com.
+- Si su correo no es de Gmail: puede enviar a ese correo una dirección de Gmail que tenga, junto con su nombre, para que la asociación le dé acceso.
+- La descarga está desactivada; quien quiera una foto o un vídeo puede pedirlo por correo. No se pueden compartir ni publicar: aparecen menores.
 
 ## Hazte socio/a (curso 2026/27) — https://adcsevilla.es/hazte-socio.html
 - Cuota anual: 20 € (socio/a individual) · 30 € (dos personas) · 40 € (tres personas). La oferta familiar es para familiares de primer grado de consanguinidad. Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027.
