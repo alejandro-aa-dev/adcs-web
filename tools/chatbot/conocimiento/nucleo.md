@@ -26,8 +26,8 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - Socios y socias al corriente de pago: se les avisa por correo de todas las actividades y con antelación, 48 horas antes que al resto, para que puedan inscribirse primero.
 - Antiguos socios y socias (sin la cuota al día): también se enteran por correo, pero sin antelación, a la vez que se publica en la web y en las redes.
 - Público general: en la web (https://adcsevilla.es/proximas-actividades.html) y en las redes de la asociación.
-- Quien quiera que se le avise, y con antelación, puede hacerse socio/a: https://adcsevilla.es/hazte-socio.html
-- No hay newsletter, boletín, lista de notificaciones ni lista de espera, y no se avisa a título individual a quien lo pida por correo o por este chat.
+- Quien quiera que le avisemos tiene que hacerse socio/a (https://adcsevilla.es/hazte-socio.html); a partir de ahí se le avisará por email.
+- Solo si preguntan por ello: no hay newsletter, boletín, lista de notificaciones ni lista de espera.
 
 ## Área de socios/as — https://adcsevilla.es/socios/
 - Fotos y vídeos de las actividades de la ADCS, solo para socios y socias al corriente de pago. Están en carpetas de Google Drive.
