@@ -23,9 +23,10 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - **Cursos de reparación y mantenimiento**: uno de oboe (enero de 2027) y otro de fagot (febrero de 2027). Solo se conoce el mes; detalles e inscripción se anunciarán. No dar día, ponente ni hora.
 
 ## Cómo enterarse de las actividades
-- Los socios y socias al corriente de pago reciben la información por correo 48 horas antes que el resto, para que puedan inscribirse primero.
-- Después se anuncia al público general en la web (https://adcsevilla.es/proximas-actividades.html) y en las redes de la asociación.
-- Quien quiera enterarse antes puede hacerse socio/a: https://adcsevilla.es/hazte-socio.html
+- Socios y socias al corriente de pago: se les avisa por correo de todas las actividades y con antelación, 48 horas antes que al resto, para que puedan inscribirse primero.
+- Antiguos socios y socias (sin la cuota al día): también se enteran por correo, pero sin antelación, a la vez que se publica en la web y en las redes.
+- Público general: en la web (https://adcsevilla.es/proximas-actividades.html) y en las redes de la asociación.
+- Quien quiera que se le avise, y con antelación, puede hacerse socio/a: https://adcsevilla.es/hazte-socio.html
 - No hay newsletter, boletín, lista de notificaciones ni lista de espera, y no se avisa a título individual a quien lo pida por correo o por este chat.
 
 ## Área de socios/as — https://adcsevilla.es/socios/
