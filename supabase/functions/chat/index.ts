@@ -100,6 +100,20 @@ function terminosOr(...textos: string[]): string {
   return [...vistas].slice(0, 30).join(" or ");
 }
 
+// Cumple los plazos de privacidad.html (2.f): contadores por conexión, máximo 48 h; preguntas sin respuesta, máximo 30 días.
+// Se conserva solo el total diario («global»), que no lleva ningún identificador.
+async function limpiar(sb: any) {
+  const hoy = new Date().toISOString().slice(0, 10); // mismo día UTC que current_date en Postgres
+  const limite = new Date(Date.now() - 29 * 86400000).toISOString(); // 29 días: margen por si un día no se ejecuta
+  const [a, b] = await Promise.all([
+    sb.from("rate_limit").delete().like("clave", "ip:%").lt("dia", hoy),
+    sb.from("unanswered").delete().lt("creada", limite),
+  ]);
+  const error = a.error ?? b.error;
+  if (error) console.error("Limpieza", error.message);
+  return !error;
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const h = cors(origin);
@@ -108,7 +122,9 @@ Deno.serve(async (req) => {
   if (req.method === "GET" && new URL(req.url).searchParams.get("ping") === "1") {
     const sbPing = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
     const { error } = await sbPing.from("bot_settings").select("id").limit(1);
-    return json({ ok: !error }, error ? 503 : 200, h);
+    const limpieza = await limpiar(sbPing);
+    const ok = !error && limpieza;
+    return json({ ok, limpieza }, ok ? 200 : 503, h);
   }
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405, h);
   if (!origin || !ALLOWED.includes(origin)) return json({ error: "Origen no permitido" }, 403, h);
@@ -126,6 +142,8 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
+
+  await limpiar(sb);
 
   const { data: cfg } = await sb.from("bot_settings").select("*").eq("id", 1).single();
   if (!cfg || !cfg.activo) {

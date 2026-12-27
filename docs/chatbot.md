@@ -76,7 +76,8 @@ La página oficial es `proximas-actividades.html` (una tarjeta `.act-card` por a
 - Nueva actividad: publícala en la web → `sincronizar.py --web`. Si cambia algo vigente (cuota, concurso), edita también `nucleo.md`.
 - Editar una FAQ: cambia `faq.json` y sincroniza (o edita el texto del fragmento en el editor de tablas de Supabase).
 - Apagar el asistente: `update bot_settings set activo = false where id = 1;` (o quita el endpoint de las páginas).
-- Limpieza (programar con `pg_cron` o a mano): `delete from unanswered where creada < now() - interval '30 days'; delete from rate_limit where dia < current_date - 2;`
+- Limpieza: automática desde el 27-dic-2026. La hace la función `chat` en cada pregunta y en el ping diario de GitHub Actions. Quedan solo los totales diarios (`clave = 'global'`), que sirven de estadística de uso.
+- Límites: 20 preguntas por conexión y día, 50 en total (cada pregunta gasta 2 peticiones de Groq).
 - Revisa `unanswered` cada mes para saber qué falta en la web.
 
 ## Cosas a vigilar

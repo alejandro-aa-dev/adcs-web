@@ -1,9 +1,10 @@
 # Evita que Supabase (plan gratuito) pause el proyecto del asistente por inactividad.
-# Cada 3 días consulta la función `chat` en modo «ping» (solo lee una fila de ajustes; no usa Groq).
+# Cada día consulta la función `chat` en modo «ping» (no usa Groq). Ese ping también borra los datos caducados:
+# contadores por conexión de días anteriores y preguntas sin respuesta de casi 30 días (privacidad.html, 2.f).
 name: Mantener activo el asistente
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 jobs:
   ping:
