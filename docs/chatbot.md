@@ -95,3 +95,10 @@ Cuota y cómo hacerse socio · «¿cuándo es el V Concurso?» (debe decir aplaz
 - V Concurso: aplazado de 2026 a 2028 (URL `v-concurso-2028.html`; 2026 y 2027 son páginas puente). Núcleo y FAQ actualizados.
 - Núcleo: de los cursos de mantenimiento solo se da el mes (enero oboe, febrero fagot) hasta que se publiquen las fechas en redes/web.
 - Carpeta de conocimiento: subcarpetas `Para subir` (entrada de Ale; Claude convierte a MD) y `_procesados` (originales). Subida a Supabase pendiente de confirmación de Ale tras esta fecha.
+
+## Cambios 27-dic-2026
+- El bot ofrecía avisar o apuntar a una «lista de notificaciones» que no existe. Causa: el prompt le pedía terminar con «una pregunta o un siguiente paso». Ahora la regla 9 le prohíbe ofrecer gestiones o servicios que no consten en el núcleo.
+- Núcleo: nuevas secciones «Cómo enterarse de las actividades» (socios al día, 48 h antes; antiguos socios, por correo a la vez que web y redes) y «Área de socios/as».
+- El asistente está también en `socios/index.html`.
+- Redesplegar la función pide confirmación: `npx supabase functions deploy chat --project-ref <ref> --no-verify-jwt --use-api --yes` (solo con el visto bueno de Ale).
+- Al probar, no gastar el límite diario por IP: 6-8 preguntas como mucho.
