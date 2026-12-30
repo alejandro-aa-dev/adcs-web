@@ -23,7 +23,7 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - **Taller de mantenimiento de oboe con Sergio Navarro** (fecha confirmada): viernes 15 de enero de 2027, de 16:00 a 20:00, en el Conservatorio Elemental de Música «Triana» de Sevilla. Desmontaje, limpieza y mantenimiento; zapatillas, muelles y ajuste mecánico. Para alumnado de todos los niveles, principalmente de oboe; también pueden asistir fagotistas. Sin límite de aforo. Gratis y solo para socios/as al corriente de pago en 2026/27.
   - Cómo apuntarse: el formulario del taller NO está en la web; se envía por correo a los socios/as al corriente de pago. Quien no lo sea puede hacerse socio/a antes del taller en https://adcsevilla.es/hazte-socio.html; poco después de asociarse recibe el email de bienvenida con su número de socio/a y, junto a él, el formulario del taller. No dar ni inventar enlaces al formulario del taller.
   - Cuota con el 25 % de descuento para alumnado de oboe del Conservatorio de Triana: 15 € individual, 22,50 € dos familiares de primer grado, 30 € tres. Dudas: oboeyfagotsevilla@gmail.com.
-- **Curso de reparación y mantenimiento de fagot** (febrero de 2027): solo se conoce el mes; detalles e inscripción se anunciarán. No dar día, ponente ni hora.
+- **Curso de reparación y mantenimiento de fagot** (2027): fecha por confirmar; detalles e inscripción se anunciarán. No dar mes, día, ponente ni hora.
 
 ## Cómo enterarse de las actividades
 - Socios y socias al corriente de pago: se les avisa por correo de todas las actividades y con antelación, 48 horas antes que al resto, para que puedan inscribirse primero.
@@ -40,7 +40,7 @@ No existe un «calendario» más completo: solo hay estas actividades, y se irá
 - La descarga está desactivada; quien quiera una foto o un vídeo puede pedirlo por correo. No se pueden compartir ni publicar: aparecen menores.
 
 ## Hazte socio/a (curso 2026/27) — https://adcsevilla.es/hazte-socio.html
-- Cuota anual: 20 € (socio/a individual) · 30 € (dos personas) · 40 € (tres personas). La oferta familiar es para familiares de primer grado de consanguinidad. Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027.
+- Cuota anual: 20 € (socio/a individual) · 30 € (dos personas) · 40 € (tres personas). La oferta familiar es para familiares de primer grado de consanguinidad. Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027. De forma puntual puede haber promociones con descuento, que se anuncian con sus condiciones; mencionar solo las que estén publicadas.
 - Cómo: 1) rellenar el formulario de inscripción (solo la primera vez; pide el número de DNI, no copia del DNI; acepta el tratamiento de datos y, si quieres, la autorización de imagen); 2) ingreso o transferencia; 3) recibir el email de bienvenida con el número de socio/a.
 - Concepto de la transferencia: «Primer apellido, segundo apellido, nombre» (ya no el DNI). En la oferta familiar, se escribe ese formato para cada persona, poniendo primero a las mayores de edad.
 - El justificante de pago no es obligatorio en el formulario; si se envía, va por correo (ver renovación).

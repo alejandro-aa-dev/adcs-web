@@ -50,6 +50,9 @@
 .cuota-options{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
 .cuota-opt{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.15);border-radius:1.2rem;padding:1.5rem 2.5rem;min-width:200px}
 .cuota-price{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--naranja);display:block;line-height:1}
+.cuota-ast{color:inherit;text-decoration:none}
+.cuota-price .cuota-ast{font-size:0.6em;vertical-align:super;line-height:0;margin-left:0.1em}
+.cuota-nota{font-size:0.78rem;line-height:1.5;color:rgba(255,255,255,0.7);max-width:620px;margin:1.5rem auto 0;scroll-margin-top:120px}
 .cuota-desc{font-size:0.82rem;color:rgba(255,255,255,0.7);margin-top:0.5rem;letter-spacing:0.3px}
 
 /* ---- PASOS ---- */
@@ -195,18 +198,19 @@
         <div class="periodo">Válida del 11 de septiembre de 2026 al 10 de septiembre de 2027</div>
         <div class="cuota-options">
           <div class="cuota-opt">
-            <span class="cuota-price">20€</span>
+            <span class="cuota-price">20€<a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a></span>
             <div class="cuota-desc">Socio/a individual</div>
           </div>
           <div class="cuota-opt">
-            <span class="cuota-price">30€</span>
+            <span class="cuota-price">30€<a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a></span>
             <div class="cuota-desc">Dos personas (familiares de primer grado de consanguinidad)</div>
           </div>
           <div class="cuota-opt">
-            <span class="cuota-price">40€</span>
+            <span class="cuota-price">40€<a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a></span>
             <div class="cuota-desc">Tres personas (familiares de primer grado de consanguinidad)</div>
           </div>
         </div>
+        <p class="cuota-nota" id="nota-cuota">* De forma puntual, la asociación puede ofrecer promociones con descuento sobre estas cuotas. Cuando las haya, las anunciaremos junto con sus condiciones.</p>
       </div>
     </div>
   </section>
@@ -226,7 +230,7 @@
         <div class="paso-card">
           <span class="paso-num">02</span>
           <h3>Realiza el pago</h3>
-          <p>Haz un ingreso o transferencia de <strong>20€</strong> (o <strong>30€</strong> para dos familiares de primer grado, o <strong>40€</strong> para tres) a nuestra cuenta bancaria. Datos más abajo. Puedes adjuntar el justificante en el formulario: es opcional, pero recomendado.</p>
+          <p>Haz un ingreso o transferencia de <strong>20€</strong><a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a> (o <strong>30€</strong><a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a> para dos familiares de primer grado, o <strong>40€</strong><a class="cuota-ast" href="#nota-cuota" aria-label="Ver nota sobre descuentos">*</a> para tres) a nuestra cuenta bancaria. Datos más abajo. Puedes adjuntar el justificante en el formulario: es opcional, pero recomendado.</p>
         </div>
         <div class="paso-card">
           <span class="paso-num">03</span>
