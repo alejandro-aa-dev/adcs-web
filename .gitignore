@@ -46,3 +46,10 @@ privado/
 
 # Archivo de versiones superadas (no se publica)
 _historico/
+
+# Automatizador de socios: código e identificadores internos. NUNCA en el repositorio público (31-dic-2026).
+tools/*.gs
+tools/copias-seguridad/
+docs/automatizador*
+docs/automatizacion*
+docs/fase2-pruebas*
