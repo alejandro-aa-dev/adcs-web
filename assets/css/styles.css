@@ -152,6 +152,10 @@ footer{background:#1a1a1a;color:#fff;padding:3rem 2rem 5.5rem;margin-top:auto}
 .act-dato .val{font-size:0.98rem;color:var(--texto);font-weight:500;line-height:1.45}
 .act-card p{color:var(--gris);font-size:0.98rem;line-height:1.75;margin-bottom:0.7rem}
 .act-card p:last-child{margin-bottom:0}
+.act-card.con-cartel{display:grid;grid-template-columns:240px 1fr;gap:1.6rem;align-items:start}
+.act-cartel img{display:block;width:100%;height:auto;border-radius:.8rem;border:1px solid var(--borde)}
+.act-card .act-boton{display:inline-block;margin-top:.5rem}
+@media(max-width:700px){.act-card.con-cartel{grid-template-columns:1fr}.act-cartel{max-width:320px;width:100%;margin:0 auto}}
 .act-vacio{color:var(--gris);font-size:0.98rem;line-height:1.7}
 /* Zona gris de «Ya celebradas este curso» */
 .act-zona-celebradas{background:#f2f2f2;border-top:1px solid var(--borde)}

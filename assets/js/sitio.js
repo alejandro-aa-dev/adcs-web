@@ -100,6 +100,23 @@
     if (act.lugar) datos.appendChild(dato('Dónde', act.lugar));
     if (datos.childNodes.length) art.appendChild(datos);
     (act.descripcion || []).forEach(function (p) { art.appendChild(parrafo(p)); });
+    // Opcionales: botón («enlace») y cartel («cartel», «cartel_alt»).
+    if (act.enlace && !pasada) {
+      var b = el('a', 'btn-primary act-boton', act.enlace.texto);
+      b.href = act.enlace.url;
+      art.appendChild(b);
+    }
+    if (act.cartel) {
+      var a3 = el('a', 'act-cartel');
+      a3.href = act.cartel; a3.target = '_blank'; a3.rel = 'noopener';
+      var im = el('img');
+      im.src = act.cartel; im.alt = act.cartel_alt || ''; im.loading = 'lazy'; im.width = 900; im.height = 1273;
+      a3.appendChild(im);
+      var cuerpo = el('div', 'act-cuerpo');
+      while (art.firstChild) cuerpo.appendChild(art.firstChild);
+      art.classList.add('con-cartel');
+      art.appendChild(a3); art.appendChild(cuerpo);
+    }
     return art;
   }
 

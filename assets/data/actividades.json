@@ -19,19 +19,27 @@
     },
     {
       "id": "curso-mantenimiento-oboe-2027",
-      "titulo": "Curso de reparación y mantenimiento de oboe",
+      "titulo": "Taller de mantenimiento de oboe con Sergio Navarro",
       "icono": "🛠️",
       "color": "oboe",
-      "fecha_inicio": null,
+      "fecha_inicio": "2027-01-15",
       "fecha_fin": null,
-      "fecha_texto": "Enero de 2027",
-      "orden": "2027-01",
-      "hora": null,
-      "lugar": null,
-      "estado": "por_confirmar",
+      "fecha_texto": null,
+      "hora": "de 16:00 a 20:00",
+      "lugar": "Conservatorio Elemental de Música «Triana» (Sevilla)",
+      "estado": "confirmada",
+      "cartel": "assets/img/actividades/taller-mantenimiento-oboe-2027.jpg",
+      "cartel_alt": "Cartel del taller de mantenimiento de oboe con Sergio Navarro, viernes 15 de enero de 2027, de 16:00 a 20:00, en el Conservatorio Elemental de Música «Triana» de Sevilla",
       "descripcion": [
-        "Aprender a cuidar tu instrumento siempre viene bien para evitar sustos de última hora. Este curso está dedicado al oboe; los detalles y la inscripción se anunciarán próximamente."
-      ]
+        "Aprenderemos a desmontar, limpiar y mantener el oboe, y veremos zapatillas, muelles y ajuste mecánico. Es para alumnado de todos los niveles, principalmente de oboe, aunque también pueden asistir fagotistas.",
+        "Gratis para los socios y socias de la ADCS al corriente de pago en 2026/27. Sin límite de aforo.",
+        "¿Cómo apuntarte? Si ya eres socio/a y estás al corriente de pago, tienes el formulario del taller en tu correo. Si aún no lo eres, hazte socio/a: poco después te enviaremos el email de bienvenida con tu número de socio/a y, junto a él, el formulario para inscribirte en el taller.",
+        "Solo por estudiar oboe en el Conservatorio de Triana tienes un 25 % de descuento en la cuota de socio/a: 15 € individual (en lugar de 20 €), 22,50 € dos familiares de primer grado (en lugar de 30 €) y 30 € tres (en lugar de 40 €)."
+      ],
+      "enlace": {
+        "texto": "Hazte socio/a",
+        "url": "hazte-socio.html"
+      }
     },
     {
       "id": "curso-mantenimiento-fagot-2027",
