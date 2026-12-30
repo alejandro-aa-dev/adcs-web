@@ -4,12 +4,13 @@
 //
 // Secretos necesarios (supabase secrets set ...): GROQ_API_KEY, GROQ_MODEL, HASH_SALT
 // Opcional: ALLOWED_ORIGINS (lista separada por comas). SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los inyecta Supabase.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const ALLOWED = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://adcsevilla.es,https://alejandro-aa-dev.github.io").split(",").map((s) => s.trim());
 const MAX_CHARS = 500;
 const MAX_TURNS = 6;
+const MAX_CUERPO = 32_000; // bytes: 12 mensajes de 500 caracteres caben de sobra
 const CORREO = "oboeyfagotsevilla@gmail.com";
 const IBAN_PUBLICO = "ES0931870101085158311919"; // el de hazte-socio.html (público)
 
@@ -46,7 +47,7 @@ function cors(origin: string | null) {
 }
 
 const json = (obj: unknown, status: number, h: Record<string, string>) =>
-  new Response(JSON.stringify(obj), { status, headers: { ...h, "content-type": "application/json; charset=utf-8" } });
+  new Response(JSON.stringify(obj), { status, headers: { ...h, "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "no-store" } });
 
 async function sha256(s: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -130,7 +131,12 @@ Deno.serve(async (req) => {
   if (!origin || !ALLOWED.includes(origin)) return json({ error: "Origen no permitido" }, 403, h);
 
   let body: { messages?: { role: string; content: string }[] };
-  try { body = await req.json(); } catch { return json({ error: "Petición no válida" }, 400, h); }
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_CUERPO) return json({ error: "Petición no válida" }, 413, h);
+  try {
+    const crudo = await req.text();
+    if (crudo.length > MAX_CUERPO) return json({ error: "Petición no válida" }, 413, h);
+    body = JSON.parse(crudo) ?? {};
+  } catch { return json({ error: "Petición no válida" }, 400, h); }
   const msgs = Array.isArray(body.messages) ? body.messages : [];
   const limpio = msgs
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -159,6 +165,11 @@ Deno.serve(async (req) => {
   const okGlobal = okIp.data === false
     ? { data: true }
     : await sb.rpc("bump_rate", { p_clave: "global", p_limite: cfg.limite_global_dia });
+  // Si el contador falla, no se atiende: sin contador no hay límite de uso.
+  if (okIp.error || (okGlobal as any).error || typeof okIp.data !== "boolean" || typeof okGlobal.data !== "boolean") {
+    console.error("Contador", okIp.error?.message ?? (okGlobal as any).error?.message);
+    return json({ reply: `Ahora mismo no puedo responder. Inténtalo en unos minutos o escríbenos a ${CORREO}.` }, 503, h);
+  }
   if (okIp.data === false || okGlobal.data === false) {
     // El contador diario se reinicia a medianoche UTC (current_date de Postgres).
     const ahora = new Date();
@@ -186,6 +197,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${Deno.env.get("GROQ_API_KEY")}` },
+    signal: AbortSignal.timeout(22000),
     body: JSON.stringify({
       model: Deno.env.get("GROQ_MODEL"),
       messages: [{ role: "system", content: sistema }, ...limpio],
@@ -195,7 +207,7 @@ Deno.serve(async (req) => {
         ? { max_tokens: 700, reasoning_effort: "low", include_reasoning: false }
         : { max_tokens: 450 }),
     }),
-  });
+  }).catch(() => new Response(null, { status: 504 }));
   if (!r.ok) {
     let motivo = "";
     try { motivo = String((await r.json())?.error?.message ?? "").slice(0, 200); } catch { /* sin cuerpo */ }

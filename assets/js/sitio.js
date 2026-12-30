@@ -14,6 +14,15 @@
   var anio = String(new Date().getFullYear());
   document.querySelectorAll('.anio-actual').forEach(function (el) { el.textContent = anio; });
 
+  /* ---------- Menú del móvil ---------- */
+  document.querySelectorAll('.menu-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var abierto = document.getElementById('nav-links').classList.toggle('open');
+      b.setAttribute('aria-expanded', String(abierto));
+      b.setAttribute('aria-label', abierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    });
+  });
+
   /* ---------- 2. Actividades ---------- */
   var portada = document.getElementById('portada-actividades');
   var proximas = document.getElementById('act-proximas');

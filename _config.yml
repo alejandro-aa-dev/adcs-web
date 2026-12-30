@@ -1,0 +1,10 @@
+# GitHub Pages: archivos internos que NO se publican en adcsevilla.es
+exclude:
+  - tools
+  - supabase
+  - docs
+  - README.md
+  - MEMORY.md
+  - CONTEXT.md
+  - ACCESIBILIDAD.md
+  - .htaccess

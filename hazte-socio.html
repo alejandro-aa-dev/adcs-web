@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ahzgxfohznqxrfptliwd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hazte socio/a — ADCS Sevilla</title>
 <meta name="description" content="Hazte socio o socia de la ADCS para el curso 2026/27. Cuota de 20 € (30 € dos personas y 40 € tres personas de la misma familia), pasos para inscribirte y ventajas de formar parte de la asociación."/>
@@ -123,7 +124,7 @@
   <a href="./" class="nav-logo-link" aria-label="ADCS Sevilla – Inicio">
     <img src="assets/img/logo-claro.png" class="logo-img" width="600" height="457" alt=""/>
   </a>
-  <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links" onclick="var n=document.getElementById('nav-links'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Cerrar menú de navegación':'Abrir menú de navegación')">☰</button>
+  <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links">☰</button>
   <div class="nav-links" id="nav-links">
     <a href="./">Inicio</a>
     <a href="quienes-somos.html">Quiénes somos</a>
@@ -359,27 +360,8 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var b = document.getElementById('iban-copiar'), e = document.getElementById('iban-estado');
-  if (!b) { return; }
-  function avisar(t) { e.textContent = t; setTimeout(function () { e.textContent = ''; }, 3000); }
-  function respaldo(t) {
-    var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', '');
-    a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select();
-    var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
-    document.body.removeChild(a); return ok;
-  }
-  b.addEventListener('click', function () {
-    var t = b.getAttribute('data-copia');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(function () { avisar('IBAN copiado'); },
-        function () { avisar(respaldo(t) ? 'IBAN copiado' : 'No se pudo copiar: selecciónalo a mano'); });
-    } else { avisar(respaldo(t) ? 'IBAN copiado' : 'No se pudo copiar: selecciónalo a mano'); }
-  });
-})();
-</script>
+<script src="assets/js/copiar-iban.js" defer></script>
 <script src="assets/js/chatbot.js" defer data-endpoint="https://ahzgxfohznqxrfptliwd.supabase.co/functions/v1/chat"></script>
-<script src="assets/js/sitio.js" defer></script>
+<script src="assets/js/sitio.js?v=20261231" defer></script>
 </body>
 </html>
