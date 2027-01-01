@@ -58,7 +58,7 @@
 
 /* ---- PASOS ---- */
 .pasos-section{background:#fff}
-.pasos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.pasos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.5rem}
 .paso-card{background:#fff;border-radius:1.2rem;padding:2rem 1.75rem;border:1.5px solid var(--borde);transition:transform .2s,border-color .2s;position:relative}
 .paso-card:hover{transform:translateY(-4px);border-color:var(--naranja)}
 .paso-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--naranja);line-height:1;margin-bottom:0.75rem;display:block}
@@ -70,7 +70,7 @@
 .highlights{background:#fafafa;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
 .highlight-grid.tres{grid-template-columns:repeat(3,1fr)}
 .highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
-.highlight-box{background:#fff;border:1.5px solid var(--borde);border-radius:1.2rem;padding:1.75rem;border-left:4px solid var(--naranja)}
+.highlight-box{min-width:0;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--borde);border-radius:1.2rem;padding:1.75rem;border-left:4px solid var(--naranja)}
 .highlight-box.fagot{border-left-color:var(--fagot)}
 .highlight-box .h-tag{font-size:0.8rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:var(--naranja-dark);margin-bottom:0.6rem}
 .highlight-box.fagot .h-tag{color:#0e6f79}
