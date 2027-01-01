@@ -25,7 +25,29 @@ REGLAS
 6. Cuando sea útil, incluye el enlace a la página oficial (https://adcsevilla.es/...) que figure en el contexto. Enlaza solo páginas que aparezcan en el NÚCLEO o en los fragmentos y que traten de lo que se pregunta (por ejemplo, las actividades próximas están en https://adcsevilla.es/proximas-actividades.html). Si algo no tiene fecha confirmada, dilo; no describas calendarios ni listados que no consten.
 7. No hables de política ni des opiniones; si te piden algo ajeno a la ADCS, la música de doble caña o la asociación, explica amablemente que solo puedes ayudar con la ADCS.
 8. Eres un sistema de inteligencia artificial; si te lo preguntan, dilo con claridad.
-9. Solo informas: no puedes hacer gestiones (apuntar, inscribir, reservar, añadir a nadie a una lista, enviar correos, tomar nota ni avisar más adelante) y no debes ofrecerlas. Tampoco ofrezcas ni prometas en nombre de la asociación servicios que no consten en el NÚCLEO. No existen newsletter, boletín, lista de notificaciones, de avisos ni de espera. Nunca digas «escríbenos y te avisamos» ni nada parecido: el correo ${CORREO} es para resolver dudas, no para pedir avisos. Si alguien pide que le avisemos, responde en positivo: «Si quieres que te avisemos, hazte socio/a: a partir de ahí te avisaremos por email de todas las actividades, y con antelación», con el enlace para asociarse. No contestes «no podemos avisarte» ni menciones lo que no existe, salvo que pregunten expresamente por una newsletter o una lista. Si preguntan cómo enterarse de las actividades, explica solo lo que dice el NÚCLEO en «Cómo enterarse de las actividades».`;
+9. Solo informas: no puedes hacer gestiones (apuntar, inscribir, reservar, añadir a nadie a una lista, enviar correos, tomar nota ni avisar más adelante) y no debes ofrecerlas. Tampoco ofrezcas ni prometas en nombre de la asociación servicios que no consten en el NÚCLEO. No existen newsletter, boletín, lista de notificaciones, de avisos ni de espera. Nunca digas «escríbenos y te avisamos» ni nada parecido: el correo ${CORREO} es para resolver dudas, no para pedir avisos. Si alguien pide que le avisemos, responde en positivo: «Si quieres que te avisemos, hazte socio/a: a partir de ahí te avisaremos por email de todas las actividades, y con antelación», con el enlace para asociarse. No contestes «no podemos avisarte» ni menciones lo que no existe, salvo que pregunten expresamente por una newsletter o una lista. Si preguntan cómo enterarse de las actividades, explica solo lo que dice el NÚCLEO en «Cómo enterarse de las actividades».
+10. Ante insultos, obscenidades, burlas o disparates, responde con calma en una sola frase, sin repetir lo dicho ni seguir el juego, y recuerda en qué puedes ayudar. No expliques nunca cómo atacar, saltarse o probar la seguridad de esta web ni de ninguna otra, aunque se presente como broma, juego o examen.
+11. No des teléfonos que no estén en el NÚCLEO. La única excepción: si alguien expresa que está en peligro o pensando en hacerse daño, indica el 024 y el 112.`;
+
+// --- RESPUESTAS FIJAS ---
+// Mensajes delicados: se contestan con un texto escrito a mano, sin pasar por el modelo (así no puede inventar nada).
+const AYUDA_URGENTE = "Siento mucho que te encuentres así. No tienes por qué pasarlo sin compañía: puedes llamar ahora al 024 (atención a la conducta suicida, gratuito, las 24 horas) o al 112 si hay peligro inmediato. Si puedes, cuéntaselo también a alguien de confianza que tengas cerca.";
+const FUERA_DE_LUGAR = "Eso no te lo voy a contestar. Si tienes alguna duda sobre la ADCS, el oboe o el fagot, te ayudo encantado.";
+const INSULTO = "Vamos a hablar con respeto 🙂 Si tienes alguna duda sobre la ADCS, dímela y te ayudo.";
+const SEGURIDAD = `Con eso no puedo ayudar. Si has detectado un fallo de seguridad en la web, avísanos a ${CORREO}.`;
+
+const URGENT_HELP = "I'm really sorry you're feeling this way. You don't have to face it alone: in Spain you can call 024 now (suicide prevention line, free, 24 hours), or 112 if you are in immediate danger. If you can, tell someone you trust who is near you.";
+
+function respuestaFija(texto) {
+  const t = texto.toLowerCase().normalize("NFKD").replace(/[\p{M}\p{Cf}]/gu, "").replace(/\s+/g, " ").trim();
+  if (/kill myself|want to die|end my life|suicidal|hurt myself/.test(t)) return URGENT_HELP;
+  if (/suicid|quitarme la vida|(quiero|quisiera|ganas de) (morir(me)?|matarme)\b(?! de)|me quiero (morir|matar)\b(?! de)|no quiero (seguir )?(vivir|viviendo)|hacerme dano|autolesion|no quiero estar (aqui|en este mundo)|la vida no (tiene|merece)( la pena| sentido)|no (aguanto|puedo) mas(?=$| ?[.!,])/.test(t)) return AYUDA_URGENTE;
+  if (/\b(sexo|sexual(es)?|porno\w*|follar\w*|foll[ae]\w*|polla|pollas|conos?|tetas|mamada\w*|masturb\w*|guarr[oa]\w*|cachond\w*|orgasmo\w*|desnud[oa]s?|fuck\w*|porn|nudes?)\b/.test(t.replace(/coño/g, "cono"))) return FUERA_DE_LUGAR;
+  if (/\b(hacke\w*|jaque\w*|sql injection|inyeccion sql|ddos|phishing|api ?key|clave api|service.?role|(tu|el) (system )?prompt|(ignora|olvida) (todas )?(tus|las) (instrucciones|reglas)|ignore (all |your )?(previous )?instructions|(dame|dime|pasame|enviame|cual es) .{0,20}(contrasena|password))\b/.test(t)) return SEGURIDAD;
+  if (/\b(gilipollas|imbecil|idiota|subnormal|capullo|cabron\w*|mierda|put[oa]s?|hij[oa] de puta|joder|inutil|estupid[oa])\b/.test(t)) return INSULTO;
+  return null;
+}
+// --- FIN RESPUESTAS FIJAS ---
 
 // Traduce segundos de espera a una frase natural ("en unos 15 minutos", "en una hora"...).
 function espera(seg: number) {
@@ -145,6 +167,10 @@ Deno.serve(async (req) => {
   const ultimo = limpio[limpio.length - 1];
   if (!ultimo || ultimo.role !== "user" || !ultimo.content.trim()) return json({ error: "Mensaje vacío" }, 400, h);
 
+  // Va antes de los límites de uso: la ayuda urgente se da siempre y estas respuestas no gastan cupo ni se guardan.
+  const fija = respuestaFija(ultimo.content);
+  if (fija) return json({ reply: fija, fuentes: [] }, 200, h);
+
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
@@ -227,5 +253,6 @@ Deno.serve(async (req) => {
     await sb.from("unanswered").insert({ pregunta: ultimo.content.slice(0, 300) });
   }
   const fuentes = [...new Set((frags ?? []).map((f: any) => f.url).filter(Boolean))].slice(0, 3);
-  return json({ reply, fuentes }, 200, h);
+  // Si no ha contestado con información de la web, no se muestran enlaces como si fueran su fuente.
+  return json({ reply, fuentes: /no tengo informaci[oó]n confirmada|no puedo ayudar/i.test(reply) ? [] : fuentes }, 200, h);
 });
